@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือการสอน Gemini Advanced — SA / DBA / Programmer / PM | AI Pairoj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   คู่มือการสอน Gemini Advanced — AI Pairoj / BUGpairoj Group
+   Aesthetic: Dark & Dramatic (Advanced IT — dark cyber + neon)
+   ============================================================ */
+:root{
+  --bg:#0a0e1a; --bg-2:#0d1322; --surface:#111a2e; --surface-2:#16223b;
+  --line:#1f2d47; --line-2:#2a3a5c;
+  --text:#e6edf7; --text-dim:#9db0cb; --text-faint:#6b7f9e;
+  --accent:#4ade80;          /* neon green */
+  --accent-2:#22d3ee;        /* cyan */
+  --accent-3:#f97316;        /* orange (BUGpairoj) */
+  --sa:#22d3ee; --dba:#fbbf24; --dev:#4ade80; --pm:#c084fc; --sec:#f87171;
+  --code-bg:#0b1120; --code-line:#182338;
+  --shadow:0 10px 40px rgba(0,0,0,.45);
+  --radius:14px;
+}
+html.light{
+  --bg:#f4f6fa; --bg-2:#eef1f7; --surface:#ffffff; --surface-2:#f7f9fd;
+  --line:#dbe2ee; --line-2:#c7d2e4;
+  --text:#122036; --text-dim:#42546e; --text-faint:#7b8aa3;
+  --accent:#0e9f5a; --accent-2:#0284c7; --accent-3:#ea580c;
+  --sa:#0284c7; --dba:#b45309; --dev:#15803d; --pm:#7c3aed; --sec:#dc2626;
+  --code-bg:#0f172a; --code-line:#1e293b;
+  --shadow:0 10px 30px rgba(18,32,54,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Prompt',system-ui,sans-serif;
+  background:var(--bg); color:var(--text);
+  font-size:15.5px; line-height:1.85;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(34,211,238,.07), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(74,222,128,.06), transparent);
+  background-attachment:fixed;
+}
+html.light body{
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(2,132,199,.06), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(234,88,12,.05), transparent);
+}
+::selection{background:rgba(74,222,128,.25)}
+
+/* ---------- Layout ---------- */
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:300px;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:40;
+  background:var(--bg-2);border-right:1px solid var(--line);
+  overflow-y:auto;padding:22px 18px 40px;
+  transition:transform .25s ease;
+}
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+.main{margin-left:300px;flex:1;min-width:0}
+.container{max-width:1000px;margin:0 auto;padding:0 34px 80px}
+
+/* ---------- Sidebar ---------- */
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:18px;padding:4px}
+.brand-logo{
+  width:42px;height:42px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,#4285F4,#9b72cb 45%,#d96570);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:19px;color:#fff;
+  box-shadow:0 0 18px rgba(66,133,244,.4);
+}
+.brand-name{font-weight:700;font-size:15px;line-height:1.3}
+.brand-sub{font-size:11px;color:var(--text-faint);font-family:'JetBrains Mono',monospace}
+.toc-label{
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text-faint);font-family:'JetBrains Mono',monospace;
+  margin:16px 6px 8px;
+}
+.toc a{
+  display:flex;align-items:baseline;gap:9px;
+  padding:7px 10px;border-radius:9px;
+  color:var(--text-dim);text-decoration:none;font-size:13.5px;
+  border-left:2px solid transparent;transition:all .15s;
+}
+.toc a .n{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--text-faint);min-width:20px;
+}
+.toc a:hover{background:var(--surface);color:var(--text)}
+.toc a.active{
+  background:var(--surface);color:var(--accent);
+  border-left-color:var(--accent);
+}
+.toc a.active .n{color:var(--accent)}
+.toc .sub a{padding-left:36px;font-size:12.5px}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+  padding:12px 34px;
+}
+.topbar .crumb{font-size:12.5px;color:var(--text-faint);flex:1;font-family:'JetBrains Mono',monospace}
+.tbtn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--line);color:var(--text-dim);
+  font-family:'Prompt',sans-serif;font-size:12.5px;font-weight:500;
+  padding:7px 14px;border-radius:9px;cursor:pointer;transition:all .15s;
+}
+.tbtn:hover{border-color:var(--accent);color:var(--accent)}
+.menu-btn{display:none}
+
+/* ---------- Hero ---------- */
+.hero{padding:52px 0 30px;border-bottom:1px solid var(--line);margin-bottom:44px;position:relative}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.14em;
+  color:var(--accent);text-transform:uppercase;
+  border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  padding:5px 13px;border-radius:99px;margin-bottom:20px;
+  background:color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.hero h1{
+  font-size:clamp(30px,4.2vw,46px);font-weight:800;line-height:1.25;
+  letter-spacing:-.5px;margin-bottom:8px;
+}
+.hero h1 .grad{
+  background:linear-gradient(92deg,#4285F4 0%,#9b72cb 40%,#d96570 75%,var(--accent-3) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{font-size:16.5px;color:var(--text-dim);max-width:760px;margin-top:10px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--surface);border:1px solid var(--line);
+  padding:6px 14px;border-radius:99px;font-size:12.5px;color:var(--text-dim);
+}
+.chip b{color:var(--text);font-weight:600}
+.chip .dot{width:7px;height:7px;border-radius:50%}
+
+/* ---------- Sections ---------- */
+section{margin-bottom:70px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.sec-num{
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;
+  width:46px;height:46px;flex-shrink:0;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line-2);color:var(--accent);
+}
+h2{font-size:26px;font-weight:700;letter-spacing:-.3px}
+.sec-desc{color:var(--text-dim);margin:6px 0 26px;max-width:820px}
+h3{
+  font-size:18.5px;font-weight:600;margin:38px 0 14px;
+  display:flex;align-items:center;gap:10px;
+}
+h3 .h3-bar{width:4px;height:20px;border-radius:2px;background:var(--accent);flex-shrink:0}
+h4{font-size:15.5px;font-weight:600;margin:24px 0 10px;color:var(--text)}
+p{margin-bottom:14px;color:var(--text-dim)}
+p strong,li strong{color:var(--text);font-weight:600}
+ul.list,ol.list{margin:0 0 16px 22px;color:var(--text-dim)}
+ul.list li,ol.list li{margin-bottom:7px}
+a{color:var(--accent-2)}
+code.inline{
+  font-family:'JetBrains Mono',monospace;font-size:.86em;
+  background:var(--surface-2);border:1px solid var(--line);
+  padding:2px 7px;border-radius:6px;color:var(--accent-2);
+}
+
+/* role accents */
+.role-sa h3 .h3-bar, .role-sa .sec-num{color:var(--sa);border-color:color-mix(in srgb,var(--sa) 45%,var(--line-2))}
+.role-sa h3 .h3-bar{background:var(--sa)}
+.role-dba h3 .h3-bar{background:var(--dba)}
+.role-dba .sec-num{color:var(--dba);border-color:color-mix(in srgb,var(--dba) 45%,var(--line-2))}
+.role-dev h3 .h3-bar{background:var(--dev)}
+.role-dev .sec-num{color:var(--dev);border-color:color-mix(in srgb,var(--dev) 45%,var(--line-2))}
+.role-pm h3 .h3-bar{background:var(--pm)}
+.role-pm .sec-num{color:var(--pm);border-color:color-mix(in srgb,var(--pm) 45%,var(--line-2))}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:var(--radius)}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+table.tbl th{
+  background:var(--surface-2);text-align:left;padding:11px 15px;
+  font-weight:600;font-size:12.5px;color:var(--text);
+  border-bottom:1px solid var(--line-2);white-space:nowrap;
+}
+table.tbl td{
+  padding:11px 15px;border-bottom:1px solid var(--line);
+  color:var(--text-dim);vertical-align:top;
+}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl tr:hover td{background:color-mix(in srgb,var(--surface) 60%,transparent)}
+table.tbl td b{color:var(--text)}
+.ok{color:var(--accent);font-weight:600}
+.no{color:var(--sec);font-weight:600}
+.mid{color:var(--dba);font-weight:600}
+
+/* ---------- Prompt cards ---------- */
+.prompt-card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);margin:18px 0 22px;overflow:hidden;
+  box-shadow:var(--shadow);
+  border-left:3px solid var(--accent);
+}
+.prompt-card.sa{border-left-color:var(--sa)}
+.prompt-card.dba{border-left-color:var(--dba)}
+.prompt-card.dev{border-left-color:var(--dev)}
+.prompt-card.pm{border-left-color:var(--pm)}
+.prompt-card.gem{border-left-color:#9b72cb}
+.pc-head{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px;border-bottom:1px solid var(--line);
+  background:var(--surface-2);
+}
+.pc-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;
+  color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  padding:3px 9px;border-radius:6px;white-space:nowrap;
+}
+.prompt-card.sa .pc-tag{color:var(--sa);border-color:color-mix(in srgb,var(--sa) 35%,transparent);background:color-mix(in srgb,var(--sa) 10%,transparent)}
+.prompt-card.dba .pc-tag{color:var(--dba);border-color:color-mix(in srgb,var(--dba) 35%,transparent);background:color-mix(in srgb,var(--dba) 10%,transparent)}
+.prompt-card.dev .pc-tag{color:var(--dev);border-color:color-mix(in srgb,var(--dev) 35%,transparent);background:color-mix(in srgb,var(--dev) 10%,transparent)}
+.prompt-card.pm .pc-tag{color:var(--pm);border-color:color-mix(in srgb,var(--pm) 35%,transparent);background:color-mix(in srgb,var(--pm) 10%,transparent)}
+.prompt-card.gem .pc-tag{color:#b794e0;border-color:rgba(155,114,203,.4);background:rgba(155,114,203,.12)}
+.pc-title{font-size:13.5px;font-weight:600;color:var(--text);flex:1}
+.copy-btn{
+  font-family:'Prompt',sans-serif;font-size:11.5px;font-weight:500;
+  background:transparent;border:1px solid var(--line-2);color:var(--text-dim);
+  padding:5px 12px;border-radius:7px;cursor:pointer;transition:all .15s;white-space:nowrap;
+}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.copy-btn.copied{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.prompt-card pre{
+  margin:0;padding:16px 18px;overflow-x:auto;
+  background:var(--code-bg);
+  font-family:'JetBrains Mono','Prompt',monospace;font-size:13px;line-height:1.75;
+  color:#dbe6f5;white-space:pre-wrap;word-break:break-word;
+}
+.prompt-card pre .ph{color:#facc15}          /* [placeholder] */
+.prompt-card pre .cm{color:#64748b}          /* comment */
+
+/* code block (ไม่ใช่ prompt) */
+.code-card{border-left-color:var(--accent-2)}
+.code-card pre{white-space:pre;color:#c9d7ea}
+.code-card pre .kw{color:#7dd3fc}.code-card pre .st{color:#86efac}.code-card pre .fn{color:#fbbf24}
+
+/* ---------- Result / details ---------- */
+details.result{
+  border:1px dashed var(--line-2);border-radius:12px;margin:-10px 0 22px;
+  background:color-mix(in srgb,var(--surface) 55%,transparent);
+}
+details.result summary{
+  cursor:pointer;padding:10px 16px;font-size:12.5px;font-weight:500;
+  color:var(--text-faint);list-style:none;display:flex;align-items:center;gap:8px;
+}
+details summary::-webkit-details-marker{display:none}
+details.result summary::before{content:'▸';color:var(--accent);transition:transform .2s}
+details.result[open] summary::before{transform:rotate(90deg)}
+details.result .result-body{
+  padding:4px 18px 16px;font-size:13px;color:var(--text-dim);
+  border-top:1px dashed var(--line);
+}
+details.result .result-body pre{
+  background:var(--code-bg);border-radius:9px;padding:12px 14px;margin:10px 0;
+  font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;
+  overflow-x:auto;color:#c9d7ea;white-space:pre-wrap;
+}
+
+/* ---------- Callouts ---------- */
+.callout{
+  display:flex;gap:13px;align-items:flex-start;
+  border:1px solid var(--line);border-radius:12px;
+  padding:14px 17px;margin:16px 0 20px;font-size:13.5px;
+  background:var(--surface);
+}
+.callout .co-icon{font-size:17px;line-height:1.5;flex-shrink:0}
+.callout div p{margin:0;font-size:13.5px}
+.callout.tip{border-left:3px solid var(--accent-2);background:color-mix(in srgb,var(--accent-2) 6%,var(--surface))}
+.callout.warn{border-left:3px solid var(--sec);background:color-mix(in srgb,var(--sec) 7%,var(--surface))}
+.callout.best{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.callout.note{border-left:3px solid var(--dba);background:color-mix(in srgb,var(--dba) 6%,var(--surface))}
+
+/* ---------- Cards grid ---------- */
+.grid{display:grid;gap:14px;margin:18px 0 24px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.mini-card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);padding:18px;transition:transform .15s,border-color .15s;
+}
+.mini-card:hover{transform:translateY(-2px);border-color:var(--line-2)}
+.mini-card .mc-icon{font-size:22px;margin-bottom:10px}
+.mini-card h4{margin:0 0 7px;font-size:14.5px}
+.mini-card p{font-size:12.8px;margin:0;color:var(--text-dim);line-height:1.7}
+
+/* ---------- Steps ---------- */
+.steps{counter-reset:st;margin:18px 0 24px}
+.step{
+  display:flex;gap:15px;padding:14px 0;border-bottom:1px dashed var(--line);
+}
+.step:last-child{border-bottom:none}
+.step::before{
+  counter-increment:st;content:counter(st,decimal-leading-zero);
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;
+  color:var(--accent);width:34px;height:34px;flex-shrink:0;
+  border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:9px;
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.step div{flex:1}
+.step b{color:var(--text);display:block;margin-bottom:3px;font-size:14px}
+.step p{margin:0;font-size:13.3px}
+
+/* ---------- Lab cards ---------- */
+.lab{
+  border:1px solid var(--line-2);border-radius:var(--radius);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  padding:22px;margin:20px 0;box-shadow:var(--shadow);
+}
+.lab-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lab-badge{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
+  padding:5px 12px;border-radius:7px;color:#0a0e1a;
+}
+.lab-badge.sa{background:var(--sa)}.lab-badge.dba{background:var(--dba)}.lab-badge.dev{background:var(--dev)}.lab-badge.pm{background:var(--pm)}
+.lab-title{font-weight:700;font-size:16px;flex:1}
+.lab-time{font-size:12px;color:var(--text-faint);font-family:'JetBrains Mono',monospace}
+.lab h4{margin-top:16px}
+
+/* ---------- Do / Don't ---------- */
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0 24px}
+.dd{border-radius:var(--radius);padding:18px;border:1px solid var(--line)}
+.dd.do{border-top:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.dd.dont{border-top:3px solid var(--sec);background:color-mix(in srgb,var(--sec) 5%,var(--surface))}
+.dd h4{margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.dd ul{margin-left:20px;font-size:13.3px;color:var(--text-dim)}
+.dd ul li{margin-bottom:7px}
+
+/* ---------- FAQ ---------- */
+details.faq{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
+details.faq summary{
+  cursor:pointer;padding:14px 18px;font-weight:600;font-size:14px;color:var(--text);
+  list-style:none;display:flex;gap:10px;align-items:center;
+}
+details.faq summary::before{content:'Q';font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:12px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:6px;padding:1px 7px}
+details.faq .faq-a{padding:0 18px 16px 48px;font-size:13.5px;color:var(--text-dim)}
+
+/* ---------- Footer ---------- */
+footer{
+  border-top:1px solid var(--line);padding:26px 34px;text-align:center;
+  font-size:13px;color:var(--text-faint);
+}
+footer a{color:var(--accent-3);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* ---------- Mobile nav backdrop ---------- */
+.backdrop{
+  position:fixed;inset:0;z-index:35;
+  background:rgba(4,8,18,.55);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.backdrop.show{opacity:1;pointer-events:auto}
+body.nav-lock{overflow:hidden}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .sidebar{transform:translateX(-100%);width:min(300px,84vw)}
+  .sidebar.open{transform:translateX(0);box-shadow:0 0 60px rgba(0,0,0,.5)}
+  .main{margin-left:0}
+  .menu-btn{display:inline-flex}
+  .container{padding:0 20px 60px}
+  .topbar{padding:12px 20px}
+  .toc a{padding:11px 12px;font-size:14px}   /* touch target */
+  .toc a .n{font-size:11.5px}
+}
+@media (max-width:640px){
+  body{font-size:14.5px;line-height:1.8}
+  .container{padding:0 16px 50px}
+  .topbar{padding:10px 12px;gap:8px}
+  .topbar .crumb{display:none}
+  .tbtn{padding:8px 11px;font-size:12px}
+  .hero{padding:34px 0 22px;margin-bottom:34px}
+  .hero h1{font-size:26px}
+  .hero p.lead{font-size:14.5px}
+  .hero-kicker{font-size:10px;padding:4px 10px;letter-spacing:.1em}
+  .chip{font-size:11.5px;padding:5px 11px}
+  h2{font-size:21px}
+  h3{font-size:16.5px;margin:30px 0 12px}
+  .sec-head{gap:12px}
+  .sec-num{width:40px;height:40px;border-radius:10px;font-size:12px}
+  section{margin-bottom:54px;scroll-margin-top:64px}
+  table.tbl{min-width:560px;font-size:12.8px}
+  table.tbl th{padding:9px 12px}
+  table.tbl td{padding:9px 12px}
+  .tbl-wrap{-webkit-overflow-scrolling:touch}
+  .pc-head{flex-wrap:wrap;row-gap:8px;padding:10px 12px}
+  .pc-title{flex:1 1 150px;font-size:12.8px}
+  .prompt-card pre{font-size:12px;padding:13px 14px}
+  .callout{padding:12px 13px;gap:10px}
+  .callout div p{font-size:13px}
+  .step{gap:11px;padding:12px 0}
+  .step::before{width:29px;height:29px;font-size:11px;border-radius:8px}
+  .lab{padding:16px}
+  .lab-title{font-size:14.5px}
+  .mini-card{padding:15px}
+  details.faq summary{padding:12px 14px;font-size:13.5px}
+  details.faq .faq-a{padding:0 14px 14px 40px}
+  footer{padding:22px 16px}
+}
+@media (max-width:480px){
+  .tlabel{display:none}
+  .hero h1{font-size:23px}
+  .lab-head{gap:8px}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  .sidebar,.topbar,.copy-btn,.menu-btn{display:none !important}
+  .main{margin-left:0}
+  body{background:#fff;color:#111;font-size:11.5pt}
+  :root,html.dark{--bg:#fff;--surface:#fff;--surface-2:#f4f6fa;--line:#c9d2e0;--line-2:#b6c2d6;--text:#111;--text-dim:#333;--text-faint:#666;--code-bg:#f1f5f9}
+  .prompt-card pre,details.result .result-body pre{color:#111;background:#f1f5f9}
+  section{page-break-inside:avoid;break-inside:avoid-page;margin-bottom:34px}
+  h2{page-break-after:avoid}
+  .hero{padding-top:10px}
+  details{border:1px solid #ccc}
+  details:not([open]) .result-body,details.faq:not([open]) .faq-a{display:block}
+  a{color:#0645ad}
+  .lab,.mini-card,.callout,.prompt-card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">G</div>
+    <div>
+      <div class="brand-name">Gemini Advanced</div>
+      <div class="brand-sub">TRAINING MANUAL v1.1</div>
+    </div>
+  </div>
+  <nav class="toc" id="toc">
+    <div class="toc-label">// สารบัญ</div>
+    <a href="#s1"><span class="n">01</span> เกี่ยวกับคู่มือนี้</a>
+    <a href="#s2"><span class="n">02</span> รู้จัก Gemini Ecosystem</a>
+    <a href="#s3"><span class="n">03</span> Prompt Engineering ขั้นสูง</a>
+    <a href="#s4"><span class="n">04</span> Gemini สำหรับ SA</a>
+    <a href="#s5"><span class="n">05</span> Gemini สำหรับ DBA</a>
+    <a href="#s6"><span class="n">06</span> Gemini สำหรับ Programmer</a>
+    <a href="#s7"><span class="n">07</span> Gemini สำหรับ PM</a>
+    <a href="#s8"><span class="n">08</span> Gemini × Google Workspace</a>
+    <a href="#s9"><span class="n">09</span> ฟีเจอร์ขั้นสูง &amp; API</a>
+    <a href="#s10"><span class="n">10</span> คลัง Gemini Gems ประจำตำแหน่ง</a>
+    <a href="#s11"><span class="n">11</span> ความปลอดภัย &amp; Governance</a>
+    <a href="#s12"><span class="n">12</span> Workshop Labs</a>
+    <a href="#s13"><span class="n">13</span> Prompt Library</a>
+    <a href="#s14"><span class="n">14</span> FAQ &amp; ภาคผนวก</a>
+  </nav>
+</aside>
+<div class="backdrop" id="backdrop" onclick="closeNav()"></div>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+  <div class="topbar">
+    <button class="tbtn menu-btn" onclick="toggleNav()">☰ เมนู</button>
+    <div class="crumb">AI for Developers Workshop &nbsp;/&nbsp; Gemini Advanced Manual</div>
+    <button class="tbtn" onclick="window.print()">🖨️<span class="tlabel"> พิมพ์ / PDF</span></button>
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+
+  <div class="container">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="hero-kicker">◆ ADVANCED LEVEL — TECHNICAL TRACK</span>
+    <h1>คู่มือการสอน <span class="grad">Google Gemini</span><br>สำหรับ SA · DBA · Programmer · PM</h1>
+    <p class="lead">เอกสารประกอบการอบรมเชิงลึก การนำ Gemini ไปใช้จริงในงานวิเคราะห์ระบบ ออกแบบฐานข้อมูล พัฒนาซอฟต์แวร์ และบริหารโครงการ ครอบคลุมตั้งแต่ Prompt Engineering ขั้นสูง, Workflow เฉพาะสายงาน, Gems, Deep Research ไปจนถึงการเรียกใช้ Gemini API</p>
+    <div class="hero-meta">
+      <span class="chip">📅 <b>ประกอบหลักสูตร</b> AI for Developers Workshop — 8 ส.ค. 2569</span>
+      <span class="chip"><span class="dot" style="background:var(--sa)"></span> <b>SA</b> System Analyst</span>
+      <span class="chip"><span class="dot" style="background:var(--dba)"></span> <b>DBA</b> Database Admin</span>
+      <span class="chip"><span class="dot" style="background:var(--dev)"></span> <b>Programmer</b> Developer</span>
+      <span class="chip"><span class="dot" style="background:var(--pm)"></span> <b>PM</b> Project Manager</span>
+      <span class="chip">⏱️ เวลาเรียนแนะนำ 3–6 ชม.</span>
+    </div>
+  </div>
+
+  <!-- ================= SECTION 1 ================= -->
+  <section id="s1">
+    <div class="sec-head"><div class="sec-num">01</div><h2>เกี่ยวกับคู่มือนี้</h2></div>
+    <p class="sec-desc">คู่มือฉบับนี้ออกแบบสำหรับผู้ใช้งานสายเทคนิคที่ <strong>ใช้ Gemini เป็นแล้วในระดับพื้นฐาน</strong> และต้องการยกระดับไปสู่การใช้งานเชิงลึกในงานจริง เนื้อหาแบ่งตามบทบาท (Role-based) — เลือกอ่านเฉพาะบทของสายงานตนเองได้ แต่แนะนำให้ทุกคนอ่านบทที่ 2, 3, 11 ร่วมกัน</p>
+
+    <h3><span class="h3-bar"></span>วัตถุประสงค์การเรียนรู้ (Learning Objectives)</h3>
+    <div class="steps">
+      <div class="step"><div><b>เข้าใจ Gemini Ecosystem ทั้งหมด</b><p>แยกความแตกต่างของโมเดล ช่องทางการใช้งาน และเลือกเครื่องมือให้เหมาะกับงานแต่ละประเภทได้</p></div></div>
+      <div class="step"><div><b>เขียน Prompt ขั้นสูงได้อย่างเป็นระบบ</b><p>ใช้เทคนิค Role, Few-shot, Chain-of-Thought, Structured Output และ Prompt Chaining กับงานเทคนิคจริง</p></div></div>
+      <div class="step"><div><b>ประยุกต์ใช้ตามสายงาน SA / DBA / Programmer / PM</b><p>มี Prompt Template พร้อมใช้ครอบคลุมงานหลักของแต่ละบทบาท ตั้งแต่ BRD, Schema Design, Code Review ไปจนถึงแผนโครงการและ Risk Register</p></div></div>
+      <div class="step"><div><b>ใช้ฟีเจอร์ขั้นสูงและ API ได้</b><p>สร้าง Gems ประจำทีม, ใช้ Deep Research, Canvas และเรียก Gemini API จาก PHP ได้ด้วยตนเอง</p></div></div>
+      <div class="step"><div><b>ใช้ AI อย่างปลอดภัยตามนโยบายองค์กร</b><p>รู้ขอบเขตข้อมูลที่ห้ามป้อนเข้า AI, วิธีตรวจสอบผลลัพธ์ และแนวปฏิบัติที่สอดคล้อง PDPA / ISO 27001</p></div></div>
+    </div>
+
+    <h3><span class="h3-bar"></span>สัญลักษณ์ที่ใช้ในคู่มือ</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:180px">สัญลักษณ์</th><th>ความหมาย</th></tr>
+      <tr><td><b>การ์ด PROMPT</b></td><td>Prompt Template พร้อมใช้ — กดปุ่ม <b>คัดลอก</b> แล้วนำไปวางใน Gemini ได้ทันที ข้อความใน <code class="inline">[วงเล็บเหลี่ยม]</code> คือส่วนที่ต้องแทนที่ด้วยข้อมูลจริงของท่าน</td></tr>
+      <tr><td>💡 <b>Tip</b></td><td>เทคนิคเสริมที่ทำให้ผลลัพธ์ดีขึ้น</td></tr>
+      <tr><td>⚠️ <b>ระวัง</b></td><td>ข้อควรระวัง ความเสี่ยง หรือข้อผิดพลาดที่พบบ่อย</td></tr>
+      <tr><td>✅ <b>Best Practice</b></td><td>แนวปฏิบัติมาตรฐานที่แนะนำให้ทำเป็นนิสัย</td></tr>
+      <tr><td>▸ <b>ตัวอย่างผลลัพธ์</b></td><td>กดขยายเพื่อดูตัวอย่างคำตอบที่คาดหวังจาก Gemini (ย่อ) ใช้เทียบว่าผลลัพธ์ของท่านมาถูกทางหรือไม่</td></tr>
+    </table></div>
+
+    <div class="callout note"><div class="co-icon">📌</div><div><p><strong>หมายเหตุสำหรับวิทยากร:</strong> แต่ละบท Role-based (4–7) ออกแบบให้สอนได้ 40–50 นาที ประกอบด้วย บรรยาย 15 นาที + Demo สด 15 นาที + ให้ผู้เรียนลอง Prompt เอง 15 นาที ปิดท้ายด้วย Mini-Lab ในบทที่ 12</p></div></div>
+  </section>
+
+  <!-- ================= SECTION 2 ================= -->
+  <section id="s2">
+    <div class="sec-head"><div class="sec-num">02</div><h2>รู้จัก Gemini Ecosystem</h2></div>
+    <p class="sec-desc">Gemini ไม่ใช่แค่หน้าแชท — แต่คือระบบนิเวศที่ประกอบด้วยโมเดลหลายรุ่น และช่องทางการใช้งานหลายรูปแบบ ผู้ใช้ระดับ Advanced ต้อง "เลือกเครื่องมือให้ถูกงาน" ก่อนเสมอ</p>
+
+    <h3><span class="h3-bar"></span>2.1 ตระกูลโมเดล Gemini (ณ ก.ค. 2569)</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>โมเดล</th><th>จุดเด่น</th><th>Context</th><th>เหมาะกับงาน</th></tr>
+      <tr><td><b>Gemini 3.1 Pro</b></td><td>โมเดลคิดวิเคราะห์เชิงลึก (Deep Reasoning) ระดับสูงสุด รองรับ Extended Thinking</td><td>1M tokens</td><td>วิเคราะห์ Requirement ซับซ้อน, ออกแบบสถาปัตยกรรม, Review โค้ด/Schema ขนาดใหญ่, งานที่ผิดพลาดไม่ได้</td></tr>
+      <tr><td><b>Gemini 3.5 / 3.6 Flash</b></td><td>โมเดล "ม้างาน" (Workhorse) เร็ว ถูก เก่ง Coding และงาน Agentic</td><td>1M tokens</td><td>งานประจำวันส่วนใหญ่: เขียนโค้ด, สรุปเอกสาร, ร่าง Test Case, ถาม-ตอบเทคนิค</td></tr>
+      <tr><td><b>Gemini 3.5 Flash-Lite</b></td><td>เร็วที่สุด ต้นทุนต่ำสุด</td><td>1M tokens</td><td>งานปริมาณมากผ่าน API: จัดหมวดหมู่, Extract ข้อมูล, ตอบสั้น ๆ</td></tr>
+      <tr><td><b>โมเดลเฉพาะทาง</b></td><td>Image (Nano Banana), Video (Veo), TTS ฯลฯ</td><td>—</td><td>สร้างภาพประกอบเอกสาร, สื่อ Presentation</td></tr>
+    </table></div>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>หลักเลือกโหมดในแอป Gemini:</strong> งานทั่วไป/ต้องการเร็ว → <b>Fast (Flash)</b> · งานวิเคราะห์ซับซ้อน หลายขั้นตอน ต้องการเหตุผลแน่น → <b>Thinking / Pro</b> · ชื่อรุ่นย่อยอัปเดตบ่อย ให้ยึด "ประเภทงาน" เป็นหลัก และตรวจชื่อรุ่นล่าสุดที่ <code class="inline">ai.google.dev</code> ก่อนใช้ผ่าน API</p></div></div>
+
+    <h3><span class="h3-bar"></span>2.2 ช่องทางการใช้งาน 6 ช่องทาง</h3>
+    <div class="grid c3">
+      <div class="mini-card"><div class="mc-icon">💬</div><h4>Gemini App (Web/Mobile)</h4><p><code class="inline">gemini.google.com</code> — หน้าแชทหลัก รองรับแนบไฟล์, Gems, Deep Research, Canvas เหมาะกับงาน Interactive รายวัน</p></div>
+      <div class="mini-card"><div class="mc-icon">📄</div><h4>Gemini in Workspace</h4><p>Side panel ใน Gmail, Docs, Sheets, Drive, Meet — ทำงานกับเอกสารในบริบทเดิม ไม่ต้องสลับหน้าจอ (บทที่ 8)</p></div>
+      <div class="mini-card"><div class="mc-icon">🧪</div><h4>Google AI Studio</h4><p><code class="inline">aistudio.google.com</code> — สนามทดลองสำหรับ Developer: ตั้ง System Instruction, ปรับ Temperature, บังคับ JSON Output, สร้าง API Key ฟรี</p></div>
+      <div class="mini-card"><div class="mc-icon">🔌</div><h4>Gemini API / Vertex AI</h4><p>เรียกโมเดลจากโค้ดของเราเอง (PHP, Python, JS) เพื่อฝัง AI ลงในระบบงาน — Vertex AI สำหรับระดับ Enterprise/Production</p></div>
+      <div class="mini-card"><div class="mc-icon">⌨️</div><h4>Gemini Code Assist</h4><p>Extension ใน VS Code / JetBrains — Autocomplete, Chat ในบริบทโปรเจกต์, Generate/Explain โค้ดจากใน Editor</p></div>
+      <div class="mini-card"><div class="mc-icon">🤖</div><h4>Gemini CLI / Antigravity</h4><p>Agent ทำงานอัตโนมัติหลายขั้นตอน: CLI สำหรับ Terminal, Antigravity แพลตฟอร์มพัฒนาแบบ Agent-first</p></div>
+    </div>
+
+    <h3><span class="h3-bar"></span>2.3 แผนการใช้งานและสิทธิ์ (Plans)</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>แผน</th><th>โมเดลหลักที่ได้</th><th>ฟีเจอร์สำคัญ</th><th>เหมาะกับ</th></tr>
+      <tr><td><b>Free</b></td><td>Flash (จำกัดโควตารุ่นสูง)</td><td>แชทพื้นฐาน, แนบไฟล์, Gems พื้นฐาน</td><td>ทดลองใช้ / งานทั่วไป</td></tr>
+      <tr><td><b>Google AI Plus</b></td><td>เข้าถึง 3.1 Pro มากขึ้น</td><td>Context ใหญ่ขึ้น, NotebookLM เพิ่ม</td><td>ผู้ใช้ทั่วไปที่ใช้บ่อย</td></tr>
+      <tr><td><b>Google AI Pro</b></td><td>3.1 Pro เต็มรูปแบบ (1M context)</td><td>Deep Research, Code Assist, อัปโหลดไฟล์ใหญ่, โควตาสูง</td><td><span class="ok">แนะนำสำหรับ SA/DBA/Dev</span></td></tr>
+      <tr><td><b>Google AI Ultra</b></td><td>ทุกโมเดล + Deep Think</td><td>โควตาสูงสุด, ฟีเจอร์ทดลองก่อนใคร</td><td>Power user / R&amp;D</td></tr>
+      <tr><td><b>Workspace Business/Enterprise</b></td><td>Gemini ในทุกแอป Workspace</td><td>การควบคุมโดยองค์กร + <b>ข้อมูลไม่ถูกใช้เทรนโมเดล</b></td><td><span class="ok">การใช้งานในองค์กร</span></td></tr>
+    </table></div>
+    <div class="callout warn"><div class="co-icon">⚠️</div><div><p><strong>สำคัญมากสำหรับงานองค์กร:</strong> บัญชี Gmail ส่วนตัว (Consumer) ข้อมูลแชทอาจถูกใช้ปรับปรุงโมเดลตามการตั้งค่า Activity — งานที่เกี่ยวข้องกับข้อมูลบริษัท <strong>ต้องใช้บัญชี Workspace ขององค์กร</strong> ซึ่งมีข้อตกลงคุ้มครองข้อมูล (ดูบทที่ 11) ราคาและเงื่อนไขแผนเปลี่ยนแปลงได้ ตรวจสอบล่าสุดที่ <code class="inline">gemini.google/subscriptions</code></p></div></div>
+
+    <h3><span class="h3-bar"></span>2.4 เลือกเครื่องมือให้ถูกงาน (Decision Table)</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>สถานการณ์</th><th>เครื่องมือที่ควรใช้</th><th>เหตุผล</th></tr>
+      <tr><td>วิเคราะห์ Requirement / ร่างเอกสาร โต้ตอบไปมา</td><td><b>Gemini App + โหมด Thinking</b></td><td>ต้องการเหตุผลลึก แก้ไขวนซ้ำได้</td></tr>
+      <tr><td>สรุปอีเมล / ร่างเอกสารใน Google Docs</td><td><b>Gemini in Workspace</b></td><td>อยู่ในบริบทไฟล์เดิม อ้างอิงเนื้อหาได้ตรง</td></tr>
+      <tr><td>เขียน/แก้โค้ดในโปรเจกต์จริง</td><td><b>Code Assist ใน VS Code</b></td><td>เห็นบริบทโค้ดทั้งโปรเจกต์</td></tr>
+      <tr><td>งานซ้ำ ๆ ที่ทำทุกวัน รูปแบบเดิม</td><td><b>สร้าง Gem ประจำทีม</b></td><td>ไม่ต้องพิมพ์ Prompt ยาวซ้ำ ผลลัพธ์คงเส้นคงวา</td></tr>
+      <tr><td>ค้นคว้าเชิงลึก เทียบหลายแหล่งข้อมูล</td><td><b>Deep Research</b></td><td>ค้น-อ่าน-สังเคราะห์หลายสิบแหล่งพร้อมอ้างอิง</td></tr>
+      <tr><td>ฝัง AI ลงระบบ PHP ขององค์กร</td><td><b>Gemini API (ทดสอบใน AI Studio ก่อน)</b></td><td>ควบคุม Parameter, Output Format ได้เต็มที่</td></tr>
+      <tr><td>ทดลอง Prompt ก่อนใช้จริง / เทียบโมเดล</td><td><b>Google AI Studio</b></td><td>ปรับ Temperature, System Instruction, ดู Token</td></tr>
+    </table></div>
+  </section>
+
+  <!-- ================= SECTION 3 ================= -->
+  <section id="s3">
+    <div class="sec-head"><div class="sec-num">03</div><h2>Prompt Engineering ขั้นสูง</h2></div>
+    <p class="sec-desc">คุณภาพของคำตอบ = คุณภาพของคำถาม บทนี้คือ "ไวยากรณ์" ที่ทุก Prompt ในบทถัดไปสร้างขึ้นจากหลักเดียวกัน — เข้าใจบทนี้แล้วจะดัดแปลง Prompt เองได้ไม่รู้จบ</p>
+
+    <h3><span class="h3-bar"></span>3.1 กายวิภาคของ Prompt ที่ดี — โครง R-C-T-F-C</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:150px">องค์ประกอบ</th><th>หน้าที่</th><th>ตัวอย่าง</th></tr>
+      <tr><td><b>R — Role</b></td><td>กำหนดบทบาท/ความเชี่ยวชาญให้ AI</td><td>"คุณคือ Senior DBA ผู้เชี่ยวชาญ MySQL 8 ในองค์กรขนาดใหญ่"</td></tr>
+      <tr><td><b>C — Context</b></td><td>ให้ข้อมูลแวดล้อม: ระบบอะไร ใครใช้ ข้อจำกัดคืออะไร</td><td>"ระบบเป็น PHP 8 + MySQL รันบน XAMPP มีผู้ใช้ 200 คน"</td></tr>
+      <tr><td><b>T — Task</b></td><td>สั่งงานให้ชัด เป็นข้อ ๆ ระบุขอบเขต</td><td>"1) ตรวจ index 2) เสนอ query ใหม่ 3) ประเมินผล"</td></tr>
+      <tr><td><b>F — Format</b></td><td>กำหนดรูปแบบผลลัพธ์</td><td>"ตอบเป็นตาราง | Markdown | JSON | โค้ดล้วน ๆ"</td></tr>
+      <tr><td><b>C — Constraints</b></td><td>เงื่อนไข/ข้อห้าม</td><td>"ตอบภาษาไทย, ห้ามใช้ mysql_* function, ถ้าข้อมูลไม่พอให้ถามก่อน"</td></tr>
+    </table></div>
+
+    <div class="prompt-card">
+      <div class="pc-head"><span class="pc-tag">TEMPLATE · PE-01</span><span class="pc-title">โครง Prompt มาตรฐาน (ใช้ได้ทุกงาน)</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ <span class="ph">[บทบาท เช่น Senior System Analyst ประสบการณ์ 15 ปี]</span>
+
+บริบท:
+- ระบบ/โครงการ: <span class="ph">[อธิบายระบบ]</span>
+- เทคโนโลยี: <span class="ph">[เช่น PHP 8, MySQL 8, Tailwind]</span>
+- ข้อจำกัด: <span class="ph">[เช่น ต้องรองรับภาษาไทย, ใช้ พ.ศ.]</span>
+
+งานที่ต้องทำ:
+1) <span class="ph">[งานย่อยที่ 1]</span>
+2) <span class="ph">[งานย่อยที่ 2]</span>
+3) <span class="ph">[งานย่อยที่ 3]</span>
+
+รูปแบบผลลัพธ์: <span class="ph">[ตาราง / Markdown / โค้ดในบล็อกเดียว / JSON]</span>
+เงื่อนไข: ตอบภาษาไทย ใช้ศัพท์เทคนิคภาษาอังกฤษได้
+ถ้าข้อมูลไม่เพียงพอ ให้ถามคำถามกลับก่อน ห้ามเดา</pre>
+    </div>
+    <div class="callout best"><div class="co-icon">✅</div><div><p><strong>กฎทอง "ห้ามเดา":</strong> ปิดท้าย Prompt งานเทคนิคด้วย <em>"ถ้าข้อมูลไม่เพียงพอ ให้ถามก่อน ห้ามสมมติเอง"</em> เสมอ — ลดอาการ AI มโน Schema/Requirement ที่ไม่มีจริงได้มาก</p></div></div>
+
+    <h3><span class="h3-bar"></span>3.2 เทคนิคขั้นสูง 8 เทคนิคที่ต้องใช้เป็น</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:210px">เทคนิค</th><th>คืออะไร / ใช้เมื่อไร</th><th>วลีตัวอย่าง</th></tr>
+      <tr><td><b>1. Role Prompting</b></td><td>กำหนดบทบาทเพื่อดึงความรู้เฉพาะทางและมาตรฐานการตอบ</td><td>"ในฐานะ Security Auditor ตาม ISO 27001..."</td></tr>
+      <tr><td><b>2. Few-shot Examples</b></td><td>ให้ตัวอย่าง Input→Output 1–3 คู่ เมื่อต้องการรูปแบบเฉพาะขององค์กร</td><td>"ตัวอย่างที่ 1: [input] → [output ที่ต้องการ] จงทำแบบเดียวกันกับ..."</td></tr>
+      <tr><td><b>3. Chain-of-Thought</b></td><td>บังคับให้คิดเป็นขั้นตอนก่อนสรุป — งานวิเคราะห์/คำนวณ/Debug</td><td>"วิเคราะห์ทีละขั้นตอน แสดงเหตุผลก่อน แล้วค่อยสรุปคำตอบ"</td></tr>
+      <tr><td><b>4. Step-back Prompting</b></td><td>ให้ถอยมองหลักการก่อนลงรายละเอียด — งานออกแบบ</td><td>"ก่อนออกแบบ ให้สรุปหลักการ Normalization ที่เกี่ยวข้องก่อน"</td></tr>
+      <tr><td><b>5. Structured Output</b></td><td>บังคับรูปแบบตายตัว (JSON/ตาราง/Mermaid) เพื่อนำไปใช้ต่อในระบบ</td><td>"ตอบเป็น JSON ตาม Schema นี้เท่านั้น ห้ามมีข้อความอื่น"</td></tr>
+      <tr><td><b>6. Prompt Chaining</b></td><td>แตกงานใหญ่เป็นลูกโซ่ ผลลัพธ์ขั้นก่อนเป็น Input ขั้นถัดไป</td><td>Requirement → User Story → Test Case → โค้ด (4 Prompt ต่อกัน)</td></tr>
+      <tr><td><b>7. Self-Critique</b></td><td>ให้ AI ตรวจงานตัวเองรอบสอง — ก่อนใช้ผลลัพธ์สำคัญ</td><td>"ตรวจสอบคำตอบข้างบนอีกครั้ง หาข้อผิดพลาด 3 จุดแล้วแก้ไข"</td></tr>
+      <tr><td><b>8. Negative Constraints</b></td><td>บอกสิ่งที่ "ห้ามทำ" ชัดเจน</td><td>"ห้ามใช้ SELECT *, ห้ามต่อ SQL ด้วย string concat, ห้ามตอบเกิน 200 คำ"</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>3.3 Structured Output — หัวใจของงานสายเทคนิค</h3>
+    <p>ผู้ใช้ Advanced ไม่ได้ต้องการ "เรียงความ" แต่ต้องการผลลัพธ์ที่<strong>นำไปใช้ต่อได้ทันที</strong> — 3 รูปแบบที่ใช้บ่อยที่สุด:</p>
+
+    <div class="prompt-card">
+      <div class="pc-head"><span class="pc-tag">TEMPLATE · PE-02</span><span class="pc-title">บังคับผลลัพธ์เป็น JSON (นำเข้าระบบต่อได้)</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>จากรายการ Requirement ต่อไปนี้ แปลงเป็น JSON array เท่านั้น
+ห้ามมีข้อความอื่นนอก JSON ห้ามใส่ ```json ครอบ
+
+Schema ต่อ 1 รายการ:
+{
+  "id": "FR-001 (running number)",
+  "title": "ชื่อ requirement สั้น ๆ",
+  "description": "รายละเอียด",
+  "priority": "Must | Should | Could | Wont",
+  "module": "ชื่อโมดูลที่เกี่ยวข้อง"
+}
+
+Requirement:
+<span class="ph">[วางข้อความ requirement ดิบ]</span></pre>
+    </div>
+
+    <div class="prompt-card">
+      <div class="pc-head"><span class="pc-tag">TEMPLATE · PE-03</span><span class="pc-title">บังคับผลลัพธ์เป็น Mermaid Diagram</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>สร้าง <span class="ph">[Flowchart / Sequence Diagram / ER Diagram]</span> ด้วย Mermaid syntax
+สำหรับ: <span class="ph">[อธิบาย flow หรือระบบ]</span>
+
+เงื่อนไข:
+- แสดงเฉพาะโค้ด Mermaid ในบล็อกเดียว ไม่ต้องอธิบาย
+- ป้ายกำกับ (label) เป็นภาษาไทย
+- ครอบคลุมกรณี error/ทางเลือก (alt path) ด้วย</pre>
+    </div>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>ทำไมต้อง Mermaid:</strong> เป็น Text-based diagram ที่วางลง Google Docs (ผ่าน Add-on), Notion, GitLab/GitHub, Draw.io ได้ทันที แก้ไขเป็นข้อความ Version control ได้ — และ Gemini เขียน Mermaid ได้แม่นกว่าให้วาดรูปมาก ทดสอบผลได้ที่ <code class="inline">mermaid.live</code></p></div></div>
+
+    <h3><span class="h3-bar"></span>3.4 การให้บริบท (Context Feeding)</h3>
+    <ul class="list">
+      <li><strong>วางโค้ด/Schema/Log ตรง ๆ ใน Prompt</strong> — คั่นด้วย <code class="inline">---</code> หรือ triple backtick เพื่อแยก "คำสั่ง" ออกจาก "ข้อมูล" ให้ชัด</li>
+      <li><strong>แนบไฟล์</strong> — Gemini รับไฟล์โค้ด, PDF, CSV, XLSX, รูปภาพ (เช่น ภาพถ่าย ER Diagram บนกระดาน) ได้โดยตรง Context window 1M token ≈ เอกสารหลายหมื่นบรรทัด</li>
+      <li><strong>อ้างอิงไฟล์ใน Drive</strong> — ใน Workspace side panel ใช้ <code class="inline">@ชื่อไฟล์</code> เพื่อดึงเนื้อหาไฟล์มาเป็นบริบท</li>
+      <li><strong>Mask ข้อมูลจริงก่อนเสมอ</strong> — เปลี่ยนชื่อลูกค้า, IP จริง, รหัสผ่าน เป็นค่า Dummy ก่อนวาง (รายละเอียดบทที่ 11)</li>
+    </ul>
+
+    <h3><span class="h3-bar"></span>3.5 Iterative Refinement — คุยต่อจนกว่าจะได้</h3>
+    <div class="steps">
+      <div class="step"><div><b>Draft แรกคือจุดเริ่ม ไม่ใช่คำตอบสุดท้าย</b><p>สั่งปรับต่อได้เลย: "ทำให้สั้นลงครึ่งหนึ่ง", "เพิ่มกรณี edge case", "เปลี่ยนเป็นตาราง", "เข้มงวดกว่านี้"</p></div></div>
+      <div class="step"><div><b>ใช้ Self-Critique ปิดงาน</b><p>"ก่อนส่งคำตอบสุดท้าย ให้ review ตัวเองในมุม Security และ Performance แล้วแก้ไขจุดอ่อน"</p></div></div>
+      <div class="step"><div><b>Meta-prompting — ให้ AI ช่วยเขียน Prompt</b><p>"ฉันต้องการให้ AI ช่วย [งาน X] ช่วยเขียน Prompt ที่ดีที่สุดให้หน่อย พร้อมอธิบายว่าทำไมออกแบบแบบนั้น" — เหมาะมากเวลาจะสร้าง Gem ประจำทีม</p></div></div>
+      <div class="step"><div><b>เริ่มแชทใหม่เมื่อเปลี่ยนเรื่อง</b><p>บริบทเก่าที่ไม่เกี่ยวจะรบกวนคำตอบ (Context Pollution) — หนึ่งแชทต่อหนึ่งงานใหญ่</p></div></div>
+    </div>
+
+    <div class="callout warn"><div class="co-icon">⚠️</div><div><p><strong>ข้อจำกัดที่ต้องจำขึ้นใจ:</strong> ① AI ตอบผิดอย่างมั่นใจได้ (Hallucination) — ตัวเลข, ชื่อฟังก์ชัน, มาตรา/ข้อกฎหมาย ต้องตรวจกับแหล่งจริงเสมอ ② ความรู้มี Cutoff — เรื่องล่าสุดให้เปิดโหมดค้นเว็บหรือ Deep Research ③ โค้ดที่ AI เขียน "รันได้" ไม่เท่ากับ "ถูกต้องและปลอดภัย" — ต้อง Test + Review ก่อนใช้เสมอ</p></div></div>
+  </section>
+
+  <!-- ================= SECTION 4 : SA ================= -->
+  <section id="s4" class="role-sa">
+    <div class="sec-head"><div class="sec-num" style="color:var(--sa)">04</div><h2>Gemini สำหรับ System Analyst (SA)</h2></div>
+    <p class="sec-desc">SA คือกลุ่มที่ AI ช่วย "ทุ่นแรง" ได้มากที่สุดในช่วงต้นของ SDLC — งานแปลงข้อมูลดิบ (บทสัมภาษณ์, บันทึกประชุม) ให้เป็นเอกสารมาตรฐาน (BRD, User Story, Test Scenario) คืองานที่ Gemini ถนัดที่สุด <strong>บทบาทของ SA เปลี่ยนจาก "ผู้พิมพ์เอกสาร" เป็น "ผู้ตรวจทานและตัดสินใจ"</strong></p>
+
+    <h3><span class="h3-bar"></span>4.1 แผนที่การใช้งานตลอด SDLC ช่วงต้น</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>งานของ SA</th><th>Gemini ช่วยอะไร</th><th>ประหยัดเวลา (ประมาณ)</th></tr>
+      <tr><td>เก็บ Requirement</td><td>สรุปบทสัมภาษณ์/บันทึกประชุม → ประเด็น + คำถามที่ต้องถามต่อ</td><td>2–3 ชม. → 20 นาที</td></tr>
+      <tr><td>จัดทำ BRD / Functional Spec</td><td>ร่างโครงเอกสารครบทุกหัวข้อจากข้อมูลดิบ</td><td>1–2 วัน → ครึ่งวัน</td></tr>
+      <tr><td>User Story + Acceptance Criteria</td><td>แปลง Requirement เป็น Story พร้อม Gherkin</td><td>ลดงานพิมพ์ 70%</td></tr>
+      <tr><td>Diagram (Flow/Sequence/ER)</td><td>สร้างจากคำอธิบายเป็น Mermaid — แก้ไขง่าย</td><td>30 นาที/รูป → 5 นาที</td></tr>
+      <tr><td>Gap / Impact Analysis</td><td>เทียบ As-is กับ To-be หาช่องว่างและผลกระทบ</td><td>เห็นมุมที่มองข้าม</td></tr>
+      <tr><td>UAT Test Scenario</td><td>สร้างชุดทดสอบครบ Positive/Negative/Boundary</td><td>ครอบคลุมกว่าเขียนมือ</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>4.2 สรุปบันทึกประชุม → ประเด็น Requirement</h3>
+    <div class="prompt-card sa">
+      <div class="pc-head"><span class="pc-tag">PROMPT · SA-01</span><span class="pc-title">แปลงบันทึกประชุมเป็น Requirement เบื้องต้น</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ Senior Business Analyst ประสบการณ์ 15 ปีในองค์กรไทย
+
+ต่อไปนี้คือบันทึกการประชุมเก็บความต้องการระบบ <span class="ph">[ชื่อระบบ]</span>:
+---
+<span class="ph">[วางบันทึกประชุม / บทสัมภาษณ์ดิบ]</span>
+---
+
+จงวิเคราะห์และสรุปเป็น:
+1) Business Objective ที่แท้จริง (ไม่เกิน 3 ข้อ)
+2) ตาราง Functional Requirement: รหัส FR-xxx | รายละเอียด | ผู้เกี่ยวข้อง | Priority (MoSCoW)
+3) Non-Functional Requirement ที่ "แฝงอยู่" ในบทสนทนา (performance, security, ภาษา)
+4) ประเด็นที่ขัดแย้งกันเองหรือคลุมเครือ
+5) คำถามที่ SA ควรกลับไปถาม stakeholder เพิ่ม (อย่างน้อย 5 ข้อ)
+
+ตอบภาษาไทย ถ้าข้อมูลส่วนไหนไม่มีในบันทึก ให้ระบุว่า "ไม่พบข้อมูล" ห้ามแต่งเอง</pre>
+    </div>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>ข้อ 4–5 คือมูลค่าที่แท้จริง:</strong> การให้ AI หา "ความขัดแย้ง" และ "คำถามที่ควรถามต่อ" เปลี่ยน AI จากเครื่องพิมพ์เอกสารเป็นเพื่อนคู่คิด — SA มือใหม่มักลืมถามคำถามเหล่านี้ในการประชุมรอบแรก</p></div></div>
+
+    <h3><span class="h3-bar"></span>4.3 จัดทำ BRD ฉบับเต็ม</h3>
+    <div class="prompt-card sa">
+      <div class="pc-head"><span class="pc-tag">PROMPT · SA-02</span><span class="pc-title">ร่าง BRD ตามมาตรฐานองค์กร</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>จาก Requirement ที่สรุปไว้ด้านบน จงจัดทำ Business Requirement Document (BRD)
+สำหรับระบบ <span class="ph">[ชื่อระบบ]</span> โครงสร้างดังนี้:
+
+1. บทนำและวัตถุประสงค์ทางธุรกิจ
+2. ขอบเขต (In Scope / Out of Scope — แยกชัดเจน)
+3. ผู้มีส่วนได้ส่วนเสีย (Stakeholder Matrix: บทบาท | ความรับผิดชอบ | ระดับอิทธิพล)
+4. Functional Requirements (ตาราง FR-xxx พร้อม Priority)
+5. Non-Functional Requirements (Performance, Security, Availability, ภาษา/พ.ศ.)
+6. Business Rules
+7. สมมติฐานและข้อจำกัด (Assumptions &amp; Constraints)
+8. เกณฑ์ความสำเร็จ (Success Criteria — วัดผลได้)
+
+เงื่อนไข: ภาษาไทยทางการ ใช้ พ.ศ. / รูปแบบพร้อมวางลง Google Docs
+ส่วนที่ข้อมูลไม่พอ ให้ใส่ [ต้องยืนยันกับ stakeholder] กำกับไว้</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>4.4 User Story + Acceptance Criteria (Gherkin)</h3>
+    <div class="prompt-card sa">
+      <div class="pc-head"><span class="pc-tag">PROMPT · SA-03</span><span class="pc-title">แตก Requirement เป็น User Story พร้อม Gherkin</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>แปลง Requirement ต่อไปนี้เป็น User Story ตามแนวทาง Agile:
+"<span class="ph">[เช่น: ผู้ใช้ต้องยืมอุปกรณ์ IT ผ่านระบบ โดยหัวหน้าต้องอนุมัติก่อน
+และมีแจ้งเตือนเมื่อครบกำหนดคืน]</span>"
+
+สำหรับแต่ละ Story:
+- รูปแบบ: ในฐานะ [บทบาท] ฉันต้องการ [ความสามารถ] เพื่อ [ประโยชน์]
+- Acceptance Criteria แบบ Gherkin (Given / When / Then) อย่างน้อย 3 กรณี
+  ต้องมีทั้งกรณีปกติ (Happy Path) และกรณีผิดปกติ (Negative)
+- ประมาณการ Story Point (Fibonacci: 1,2,3,5,8) พร้อมเหตุผลสั้น ๆ
+- ระบุ Dependency ระหว่าง Story ถ้ามี
+
+จัดกลุ่ม Story ตาม Epic ให้ด้วย</pre>
+    </div>
+    <details class="result"><summary>ตัวอย่างผลลัพธ์ที่คาดหวัง (ย่อ)</summary><div class="result-body">
+      <pre>Epic 1: การยืม-คืนอุปกรณ์
+
+US-01: ในฐานะ พนักงาน ฉันต้องการยื่นคำขอยืมอุปกรณ์ผ่านระบบ
+       เพื่อ ไม่ต้องเดินเอกสารกระดาษ  (SP: 3)
+
+  Given พนักงานล็อกอินอยู่ในระบบ และมีอุปกรณ์สถานะ "ว่าง"
+  When  เลือกอุปกรณ์ ระบุวันยืม-คืน แล้วกดยืนยัน
+  Then  ระบบสร้างคำขอสถานะ "รออนุมัติ" และแจ้งเตือนหัวหน้างาน
+
+  Given พนักงานเลือกวันคืนย้อนหลังกว่าวันยืม
+  When  กดยืนยัน
+  Then  ระบบแจ้งข้อผิดพลาดและไม่บันทึกคำขอ (Negative)</pre>
+      <p>สังเกตว่า AI ควรแยก Happy/Negative ให้เอง หากไม่แยก — สั่งต่อว่า "เพิ่มกรณี Negative ทุก Story"</p>
+    </div></details>
+
+    <h3><span class="h3-bar"></span>4.5 สร้าง Diagram ด้วย Mermaid</h3>
+    <div class="prompt-card sa">
+      <div class="pc-head"><span class="pc-tag">PROMPT · SA-04</span><span class="pc-title">Sequence Diagram — Flow การอนุมัติ</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>สร้าง Sequence Diagram ด้วย Mermaid syntax สำหรับ flow ต่อไปนี้:
+<span class="ph">[พนักงานยื่นใบขอยืมอุปกรณ์ → ระบบตรวจสต๊อก → หัวหน้าอนุมัติ/ปฏิเสธ
+→ ระบบอัปเดตสถานะ → แจ้งเตือนผ่าน LINE]</span>
+
+เงื่อนไข:
+- Participant: พนักงาน, WebApp, Database, หัวหน้างาน, LINE API
+- ใช้ alt block แสดงทั้งกรณีอนุมัติและปฏิเสธ
+- ใส่กรณีสต๊อกไม่พอด้วย (opt block)
+- Label ภาษาไทย / แสดงเฉพาะโค้ด Mermaid</pre>
+    </div>
+    <details class="result"><summary>ตัวอย่างผลลัพธ์ที่คาดหวัง (ย่อ)</summary><div class="result-body">
+      <pre>sequenceDiagram
+    participant E as พนักงาน
+    participant W as WebApp
+    participant D as Database
+    participant M as หัวหน้างาน
+
+    E->>W: ยื่นคำขอยืมอุปกรณ์
+    W->>D: ตรวจสอบสต๊อก
+    alt สต๊อกเพียงพอ
+        W->>M: แจ้งเตือนขออนุมัติ
+        alt อนุมัติ
+            M->>W: กดอนุมัติ
+            W->>D: อัปเดตสถานะ "อนุมัติ"
+        else ปฏิเสธ
+            M->>W: กดปฏิเสธ + เหตุผล
+        end
+    else สต๊อกไม่พอ
+        W-->>E: แจ้งอุปกรณ์ไม่ว่าง
+    end</pre>
+      <p>นำโค้ดไปวางที่ <code class="inline">mermaid.live</code> หรือ Draw.io (Extras → Mermaid) เพื่อได้ภาพทันที</p>
+    </div></details>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>เทคนิคภาพถ่ายกระดาน:</strong> ถ่ายรูป Flow ที่วาดบน Whiteboard ระหว่างประชุม แล้วแนบให้ Gemini พร้อมสั่ง <em>"แปลงภาพนี้เป็น Mermaid flowchart"</em> — ได้ Diagram ฉบับดิจิทัลใน 1 นาที</p></div></div>
+
+    <h3><span class="h3-bar"></span>4.6 Gap Analysis &amp; Impact Analysis</h3>
+    <div class="prompt-card sa">
+      <div class="pc-head"><span class="pc-tag">PROMPT · SA-05</span><span class="pc-title">วิเคราะห์ Gap ระหว่าง As-is / To-be</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>เปรียบเทียบกระบวนการปัจจุบัน (As-is) กับที่ต้องการ (To-be) แล้ววิเคราะห์ Gap
+
+As-is:
+<span class="ph">[อธิบายกระบวนการปัจจุบัน เช่น ยืมอุปกรณ์ด้วยฟอร์มกระดาษ เดินเซ็น 2 ชั้น]</span>
+
+To-be:
+<span class="ph">[อธิบายระบบใหม่ที่ต้องการ]</span>
+
+วิเคราะห์เป็นตาราง: ด้าน (People/Process/Technology/Data) | Gap ที่พบ |
+ผลกระทบ (สูง/กลาง/ต่ำ) | สิ่งที่ต้องทำเพื่อปิด Gap | ความเสี่ยงหากไม่ทำ
+ปิดท้ายด้วยข้อเสนอลำดับการดำเนินการ (Quick win ก่อน)</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>4.7 UAT Test Scenario</h3>
+    <div class="prompt-card sa">
+      <div class="pc-head"><span class="pc-tag">PROMPT · SA-06</span><span class="pc-title">สร้างชุด UAT ครบทุกมุม</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>จาก Functional Requirement ต่อไปนี้ สร้าง UAT Test Scenario:
+---
+<span class="ph">[วาง FR หรือ User Story]</span>
+---
+
+รูปแบบตาราง: TC-ID | Scenario | Precondition | Test Steps (เป็นข้อ) |
+Test Data ตัวอย่าง | Expected Result | ประเภท (Positive/Negative/Boundary)
+
+เงื่อนไข:
+- ครอบคลุม Positive, Negative และ Boundary case (เช่น ค่าว่าง, ตัวอักษรพิเศษ,
+  ความยาวเกิน, วันที่ พ.ศ./ค.ศ. ปน, สิทธิ์ไม่ถึง)
+- เรียงตาม flow การใช้งานจริง
+- ปิดท้าย: สรุปจำนวน TC แยกตามประเภท</pre>
+    </div>
+
+    <div class="dodont">
+      <div class="dd do"><h4>✅ SA ควรทำ</h4><ul>
+        <li>ให้ AI ร่าง → <b>SA ตรวจทานทุกบรรทัด</b>ก่อนส่งเข้า Review จริง</li>
+        <li>เก็บ Prompt ที่ใช้ดีเป็น Gem ของทีม (บท 9.1) ให้เอกสารมีมาตรฐานเดียวกัน</li>
+        <li>ใช้ AI หา "คำถามที่ยังไม่ได้ถาม" ก่อนประชุม stakeholder ทุกครั้ง</li>
+        <li>ระบุรูปแบบวันที่ พ.ศ. ในเงื่อนไขเสมอ (ค่า default ของ AI คือ ค.ศ.)</li>
+      </ul></div>
+      <div class="dd dont"><h4>⛔ SA ห้ามทำ</h4><ul>
+        <li>วางข้อมูลลูกค้าจริง ชื่อจริง เลขสัญญา ลงใน Prompt (ใช้นามสมมติ)</li>
+        <li>ส่งเอกสารที่ AI สร้างโดยไม่อ่าน — AI อาจ "เติม" requirement ที่ไม่มีจริง</li>
+        <li>ให้ AI ตัดสินใจ Priority แทน stakeholder — AI เสนอได้ แต่คนเคาะ</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5 : DBA ================= -->
+  <section id="s5" class="role-dba">
+    <div class="sec-head"><div class="sec-num" style="color:var(--dba)">05</div><h2>Gemini สำหรับ Database Administrator (DBA)</h2></div>
+    <p class="sec-desc">งาน DBA คือการผสมระหว่าง "ความแม่นยำ" กับ "ประสบการณ์" — Gemini ช่วยได้ตั้งแต่ออกแบบ Schema, จูน Query, เขียน Migration ไปจนถึงร่างแผน Backup/DR แต่มีกฎเหล็กข้อเดียว: <strong>ห้ามป้อนข้อมูลจริงจาก Production เด็ดขาด — ใช้เฉพาะโครงสร้าง (Schema/DDL) และข้อมูลจำลอง</strong></p>
+
+    <h3><span class="h3-bar"></span>5.1 ออกแบบ Database Schema จาก Requirement</h3>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DBA-01</span><span class="pc-title">ออกแบบ Schema ครบชุด (ER + DDL + เหตุผล)</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ Database Architect ผู้เชี่ยวชาญ MySQL 8 สำหรับระบบภาษาไทย
+
+ออกแบบ Database สำหรับระบบ <span class="ph">[เช่น ระบบยืม-คืนอุปกรณ์ IT]</span>
+ความต้องการ:
+<span class="ph">[วางสรุป requirement / รายการข้อมูลที่ต้องเก็บ]</span>
+
+ส่งมอบ 4 อย่างตามลำดับ:
+1) ER Diagram ด้วย Mermaid erDiagram (แสดง cardinality)
+2) DDL เต็ม: CREATE TABLE ทุกตาราง
+   - ENGINE=InnoDB, CHARSET utf8mb4, COLLATE utf8mb4_unicode_ci
+   - PK เป็น BIGINT UNSIGNED AUTO_INCREMENT
+   - มี created_at / updated_at ทุกตาราง
+   - FOREIGN KEY พร้อมกำหนด ON DELETE ที่เหมาะสม (อธิบายว่าทำไม)
+3) อธิบายการออกแบบ: อยู่ที่ Normal Form ไหน จุดไหนตั้งใจ denormalize เพราะอะไร
+4) Index ที่แนะนำนอกเหนือจาก PK/FK พร้อมเหตุผลอิงรูปแบบ query ที่คาดว่าจะเกิด
+
+เงื่อนไข: ชื่อตาราง/คอลัมน์เป็น snake_case ภาษาอังกฤษ, COMMENT ภาษาไทยทุกคอลัมน์
+ถ้า requirement กำกวม ให้ถามก่อนออกแบบ</pre>
+    </div>
+    <details class="result"><summary>ตัวอย่างผลลัพธ์ที่คาดหวัง (ย่อ — เฉพาะบางส่วนของ DDL)</summary><div class="result-body">
+      <pre>CREATE TABLE equipment (
+  id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  code          VARCHAR(30)  NOT NULL UNIQUE COMMENT 'รหัสครุภัณฑ์',
+  name          VARCHAR(150) NOT NULL COMMENT 'ชื่ออุปกรณ์',
+  category_id   BIGINT UNSIGNED NOT NULL COMMENT 'FK หมวดหมู่',
+  status        ENUM('available','borrowed','repair','retired')
+                NOT NULL DEFAULT 'available' COMMENT 'สถานะ',
+  created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+                ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_equipment_category FOREIGN KEY (category_id)
+    REFERENCES categories(id) ON DELETE RESTRICT,
+  INDEX idx_equipment_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;</pre>
+      <p>ตรวจสอบ: collation ตรงกันทุกตาราง (กัน "Illegal mix of collations"), FK ครบ, ENUM สมเหตุสมผล — ถ้าไม่ครบ สั่งแก้ต่อในแชทเดิม</p>
+    </div></details>
+    <div class="callout best"><div class="co-icon">✅</div><div><p><strong>ตรวจ Schema รอบสองด้วย Self-Critique:</strong> ต่อท้ายว่า <em>"ตรวจ DDL ข้างบนอีกครั้งในมุม: FK constraint errno 150, collation mismatch, คอลัมน์ที่ควรเป็น NOT NULL, index ซ้ำซ้อน — รายงานและแก้ไข"</em> จับข้อผิดพลาดยอดฮิตก่อน import จริง</p></div></div>
+
+    <h3><span class="h3-bar"></span>5.2 Query Optimization ด้วย EXPLAIN</h3>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DBA-02</span><span class="pc-title">วิเคราะห์และจูน Query จากผล EXPLAIN</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>วิเคราะห์ SQL query ต่อไปนี้ที่ทำงานช้า (ใช้เวลา <span class="ph">[X วินาที]</span>, ตารางมี <span class="ph">[N ล้านแถว]</span>)
+
+Query:
+<span class="ph">[วาง query]</span>
+
+โครงสร้างตารางที่เกี่ยวข้อง (SHOW CREATE TABLE):
+<span class="ph">[วาง DDL]</span>
+
+ผล EXPLAIN:
+<span class="ph">[วางผล EXPLAIN หรือ EXPLAIN ANALYZE]</span>
+
+วิเคราะห์:
+1) อ่านผล EXPLAIN ทีละคอลัมน์: type, key, rows, Extra — ปัญหาอยู่ตรงไหน
+2) จุดที่ index ใช้ไม่ได้ (non-sargable) เพราะอะไร
+3) Query เวอร์ชันปรับปรุง พร้อมเหตุผลทุกจุดที่แก้
+4) คำสั่ง CREATE INDEX ที่ควรเพิ่ม (ระวัง index ซ้ำซ้อนกับที่มีอยู่)
+5) คาดการณ์ผล: type ควรเปลี่ยนจากอะไรเป็นอะไร
+
+ตอบภาษาไทย แสดงเหตุผลก่อนสรุป (คิดทีละขั้นตอน)</pre>
+    </div>
+
+    <h4>ตัวอย่างคลาสสิกที่ใช้สอนในห้อง — Non-sargable Query</h4>
+    <div class="prompt-card dba code-card">
+      <div class="pc-head"><span class="pc-tag">EXAMPLE · SQL</span><span class="pc-title">ก่อน / หลัง การจูน</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre><span class="cm">-- ❌ ช้า: ครอบฟังก์ชันที่คอลัมน์ ทำให้ MySQL ใช้ index ไม่ได้ (Full Table Scan)</span>
+SELECT * FROM orders
+WHERE YEAR(created_at) = 2026 AND MONTH(created_at) = 7;
+
+<span class="cm">-- ✅ เร็ว: เขียนเป็นช่วงเวลา (sargable) + เลือกเฉพาะคอลัมน์ที่ใช้</span>
+SELECT id, customer_id, total_amount, created_at
+FROM orders
+WHERE created_at >= '2026-07-01'
+  AND created_at &lt;  '2026-08-01';
+
+<span class="cm">-- Index ที่รองรับ (ถ้ายังไม่มี)</span>
+CREATE INDEX idx_orders_created_at ON orders (created_at);</pre>
+    </div>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>Demo ในห้อง:</strong> ให้ผู้เรียนวาง query ❌ พร้อม DDL ให้ Gemini วิเคราะห์เอง — จุดสอบวัดคือ AI ต้องชี้คำว่า <em>non-sargable</em> และเสนอ range condition ได้ ถ้าผู้เรียนได้คำตอบต่างจากนี้ ให้ฝึกเติมบริบท (DDL, EXPLAIN) เพิ่ม</p></div></div>
+
+    <h3><span class="h3-bar"></span>5.3 Migration Script พร้อม Rollback</h3>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DBA-03</span><span class="pc-title">สร้าง Migration ที่ปลอดภัยต่อ Production</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>เขียน MySQL migration script สำหรับการเปลี่ยนแปลงนี้:
+<span class="ph">[เช่น เพิ่มคอลัมน์ department_id ในตาราง users อ้างอิงตาราง departments ใหม่
+และย้ายข้อมูลจากคอลัมน์ department (VARCHAR) เดิมเข้าตารางใหม่]</span>
+
+ข้อกำหนด:
+1) แบ่งเป็นไฟล์ UP (ติดตั้ง) และ DOWN (rollback) — DOWN ต้องย้อนกลับได้จริง 100%
+2) ลำดับปลอดภัย: สร้างตาราง/คอลัมน์ใหม่ → migrate ข้อมูล → ตรวจนับ →
+   ค่อยผูก FK → ค่อย drop ของเก่า (แยกเป็น migration คนละรอบ)
+3) มี SQL ตรวจสอบก่อน-หลัง (row count, orphan records)
+4) ระบุจุดที่ควรทำนอกเวลาใช้งาน และตารางที่จะถูก lock
+5) คอมเมนต์ภาษาไทยอธิบายทุกขั้นตอน
+
+ถามก่อนถ้าไม่รู้: ปริมาณข้อมูลปัจจุบัน และ MySQL เวอร์ชันที่ใช้</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>5.4 สร้าง Data Dictionary จาก DDL</h3>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DBA-04</span><span class="pc-title">Data Dictionary อัตโนมัติ (ส่ง Audit ได้)</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>จาก DDL ต่อไปนี้ (ผลจาก SHOW CREATE TABLE ทุกตาราง):
+---
+<span class="ph">[วาง DDL ทั้งหมด หรือแนบไฟล์ schema.sql]</span>
+---
+
+จัดทำ Data Dictionary ภาษาไทย รูปแบบตารางต่อ 1 ตารางข้อมูล:
+ลำดับ | ชื่อคอลัมน์ | ชนิดข้อมูล | NULL? | Default | Key | คำอธิบาย (เชิงธุรกิจ)
+
+เพิ่มเติม:
+- หัวตาราง: ชื่อตาราง, วัตถุประสงค์, ความสัมพันธ์กับตารางอื่น
+- ทำเครื่องหมาย ★ คอลัมน์ที่เป็นข้อมูลส่วนบุคคลตาม PDPA
+  (ชื่อ, อีเมล, เบอร์โทร, เลขบัตร ฯลฯ) เพื่อใช้ทำ Data Inventory
+- ปิดท้าย: สรุปจำนวนตาราง และรายการตารางที่ยังไม่มีคำอธิบายเพียงพอ</pre>
+    </div>
+    <div class="callout note"><div class="co-icon">📌</div><div><p><strong>เชื่อมงาน Compliance:</strong> Data Dictionary ที่ทำเครื่องหมายข้อมูลส่วนบุคคล คือจุดตั้งต้นของ RoPA (Record of Processing Activities) ตาม PDPA และหลักฐาน Asset Inventory ตาม ISO 27001 — งานที่ DBA มักถูกทวงตอน Audit</p></div></div>
+
+    <h3><span class="h3-bar"></span>5.5 วิเคราะห์ Slow Query Log</h3>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DBA-05</span><span class="pc-title">สรุป Slow Log เป็นแผนแก้ไขเรียงลำดับ</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>ต่อไปนี้คือ slow query log จาก MySQL (ตัดมา 24 ชม. — ผ่านการ mask ข้อมูลแล้ว):
+---
+<span class="ph">[วาง log หรือแนบไฟล์]</span>
+---
+
+วิเคราะห์:
+1) จัดกลุ่ม query ที่เป็น "รูปแบบเดียวกัน" (normalize parameter)
+2) ตาราง Top 10: รูปแบบ query | จำนวนครั้ง | เวลาเฉลี่ย | Rows examined |
+   สาเหตุที่น่าจะเป็น | วิธีแก้
+3) เรียงลำดับการแก้ตาม Impact (ความถี่ × เวลา)
+4) แยกให้ชัด: แก้ด้วย index / แก้ด้วยเขียน query ใหม่ / แก้ที่ application / ต้องดู config
+
+ระบุคำสั่งหรือ index ที่แนะนำเป็น SQL พร้อมใช้</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>5.6 ตรวจสิทธิ์ผู้ใช้ &amp; Security Review</h3>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DBA-06</span><span class="pc-title">Audit สิทธิ์ MySQL ตาม Least Privilege</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ Database Security Auditor
+ต่อไปนี้คือผล SHOW GRANTS ของผู้ใช้ทั้งหมดในระบบ (mask hostname จริงแล้ว):
+---
+<span class="ph">[วางผล SHOW GRANTS]</span>
+---
+
+ตรวจสอบตามหลัก Least Privilege:
+1) ผู้ใช้ที่มีสิทธิ์เกินจำเป็น (เช่น app user มี DROP, GRANT OPTION, SUPER)
+2) ผู้ใช้ที่ควรจำกัด host แต่เปิดเป็น '%'
+3) สิทธิ์ที่ขัดกับบทบาท: app / report (read-only) / backup / admin
+4) เสนอชุดคำสั่ง REVOKE / GRANT ที่ถูกต้องสำหรับแต่ละบทบาท
+5) ตารางสรุปความเสี่ยง: ผู้ใช้ | ปัญหา | ระดับ (สูง/กลาง/ต่ำ) | คำสั่งแก้ไข</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>5.7 ร่างแผน Backup &amp; Disaster Recovery</h3>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DBA-07</span><span class="pc-title">แผน Backup/DR พร้อมสคริปต์</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>ออกแบบแผน Backup และ DR สำหรับ MySQL 8 ตามเงื่อนไข:
+- ขนาดฐานข้อมูล: <span class="ph">[เช่น 40 GB, โต 2 GB/เดือน]</span>
+- RPO: <span class="ph">[เช่น ยอมเสียข้อมูลได้ไม่เกิน 1 ชม.]</span> / RTO: <span class="ph">[เช่น กู้คืนภายใน 4 ชม.]</span>
+- สภาพแวดล้อม: <span class="ph">[เช่น Windows Server + XAMPP / Linux + Docker]</span>
+- พื้นที่จัดเก็บ: <span class="ph">[NAS ภายใน + Cloud]</span>
+
+ส่งมอบ:
+1) กลยุทธ์: Full / Incremental / Binary log — ความถี่และเหตุผล เทียบกับ RPO
+2) สคริปต์ตัวอย่าง (mysqldump + binary log หรือเครื่องมือที่เหมาะ) พร้อม
+   ตรวจสอบผลลัพธ์และแจ้งเตือนเมื่อล้มเหลว
+3) กติกา 3-2-1 ประยุกต์กับสภาพแวดล้อมนี้
+4) ขั้นตอน Restore ทดสอบรายไตรมาส (Restore Drill) พร้อม checklist
+5) ตารางสรุปเสนอผู้บริหาร 1 หน้า</pre>
+    </div>
+
+    <div class="dodont">
+      <div class="dd do"><h4>✅ DBA ควรทำ</h4><ul>
+        <li>ป้อนเฉพาะ <b>โครงสร้าง</b> (DDL, EXPLAIN, log ที่ mask แล้ว) — ไม่ใช่ข้อมูลจริง</li>
+        <li>ให้ AI สร้างข้อมูลจำลอง (mock data) สำหรับทดสอบแทนการใช้ข้อมูลจริง: "สร้าง INSERT 50 แถว ข้อมูลสมจริงแบบไทย สำหรับตารางนี้"</li>
+        <li>รัน SQL ที่ AI สร้างบน <b>เครื่องทดสอบก่อนเสมอ</b> โดยเฉพาะ ALTER/UPDATE/DELETE</li>
+        <li>ขอ Rollback plan ทุกครั้งที่ขอ Migration</li>
+      </ul></div>
+      <div class="dd dont"><h4>⛔ DBA ห้ามทำ</h4><ul>
+        <li>วางข้อมูลลูกค้า/พนักงานจริงจาก SELECT ลงใน Prompt — ผิด PDPA ทันที</li>
+        <li>วาง connection string, รหัสผ่าน root, IP server จริง</li>
+        <li>รันสคริปต์ DROP/ALTER ที่ AI สร้างบน Production โดยไม่อ่าน — AI เคยสลับลำดับ FK ผิดได้</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6 : PROGRAMMER ================= -->
+  <section id="s6" class="role-dev">
+    <div class="sec-head"><div class="sec-num" style="color:var(--dev)">06</div><h2>Gemini สำหรับ Programmer</h2></div>
+    <p class="sec-desc">สำหรับ Developer, Gemini คือ Pair Programmer ที่ไม่เหนื่อย — แต่หลักคิดสำคัญคือ <strong>"AI เขียน 80% แรกเร็วมาก ส่วน 20% สุดท้าย (ความถูกต้อง, ความปลอดภัย, บริบทองค์กร) คือหน้าที่ของเรา"</strong> โค้ดทุกบรรทัดที่ AI สร้าง ต้องผ่านการอ่าน ทดสอบ และรับผิดชอบโดยมนุษย์</p>
+
+    <h3><span class="h3-bar"></span>6.1 Generate โค้ดแบบมี Guardrails</h3>
+    <p>ความต่างระหว่างมือใหม่กับมือโปร: มือโปร <strong>ล็อกสเปกก่อนให้เขียน</strong> — เวอร์ชันภาษา, ไลบรารี, มาตรฐานความปลอดภัย</p>
+    <div class="prompt-card dev">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DEV-01</span><span class="pc-title">เขียนฟังก์ชัน/โมดูลตามสเปกองค์กร</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ Senior PHP Developer เขียนโค้ดระดับ Production
+
+เขียน <span class="ph">[เช่น endpoint บันทึกคำขอยืมอุปกรณ์]</span> ตามข้อกำหนดบังคับ:
+- PHP 8.2 + MySQL ผ่าน PDO prepared statements เท่านั้น (ห้าม string concat SQL)
+- ตรวจสอบ input ทุกตัว (type, length, whitelist) และ escape output ด้วย
+  htmlspecialchars ป้องกัน XSS
+- มีการตรวจ CSRF token และตรวจสิทธิ์ (RBAC) ก่อนทำงาน
+- Error handling: try/catch, log ข้อผิดพลาด, ตอบ JSON
+  {status, success, code, message, data} — ห้าม echo error ดิบให้ผู้ใช้
+- คอมเมนต์ภาษาไทยอธิบาย logic สำคัญ
+
+Input ที่รับ: <span class="ph">[ระบุ field]</span>
+Business rule: <span class="ph">[ระบุกติกา เช่น ยืมได้สูงสุด 3 ชิ้น/คน]</span>
+
+ส่งมอบ: โค้ดเต็มไฟล์เดียว + อธิบายจุดที่เป็น security control ท้ายโค้ด</pre>
+    </div>
+    <div class="callout best"><div class="co-icon">✅</div><div><p><strong>เก็บ "ข้อกำหนดบังคับ" เป็น Gem:</strong> ทีมที่มี Coding Standard เดียวกัน ควรฝังเงื่อนไข 5 ข้อข้างบนไว้ใน Gem ชื่อ "PHP Standard ทีมเรา" — ทุกคนจะได้โค้ดสไตล์เดียวกันโดยไม่ต้องพิมพ์ซ้ำ (วิธีสร้าง Gem: บท 9.1)</p></div></div>
+
+    <h3><span class="h3-bar"></span>6.2 Code Review อย่างเป็นระบบ</h3>
+    <div class="prompt-card dev">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DEV-02</span><span class="pc-title">Review โค้ดตาม Checklist ความปลอดภัย</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>Review โค้ด PHP ต่อไปนี้ในฐานะ Senior Developer + Security Auditor
+
+ตรวจตามลำดับ:
+1) Security: SQL Injection, XSS, CSRF, Path Traversal, การจัดการ session,
+   ข้อมูล sensitive ใน log
+2) Correctness: logic ผิด, edge case ที่ไม่รองรับ (ค่าว่าง, ภาษาไทย, วันที่ พ.ศ.)
+3) Performance: query ใน loop (N+1), การโหลดข้อมูลเกินจำเป็น
+4) มาตรฐาน: PSR-12, การตั้งชื่อ, โค้ดซ้ำซ้อน
+
+รูปแบบรายงาน:
+- ตาราง: ลำดับ | บรรทัด/ฟังก์ชัน | ปัญหา | ระดับ (Critical/High/Medium/Low) | วิธีแก้
+- ตามด้วยโค้ดฉบับแก้ไขแล้วทั้งไฟล์
+- ถ้าไม่พบปัญหาในหมวดใด ให้ระบุว่า "ผ่าน" ไม่ต้องแต่งปัญหาเพิ่ม
+
+โค้ด:
+---
+<span class="ph">[วางโค้ด หรือแนบไฟล์]</span>
+---</pre>
+    </div>
+
+    <h4>ตัวอย่างโค้ดสำหรับ Demo ในห้อง (มีช่องโหว่ตั้งใจ 4 จุด)</h4>
+    <div class="prompt-card dev code-card">
+      <div class="pc-head"><span class="pc-tag">EXAMPLE · PHP</span><span class="pc-title">ให้ผู้เรียนส่งโค้ดนี้ให้ Gemini review</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>&lt;?php
+<span class="cm">// login.php — โค้ดตัวอย่างสำหรับฝึก review (ห้ามใช้จริง!)</span>
+session_start();
+$conn = new mysqli('localhost', 'root', '', 'appdb');
+
+$user = $_POST['username'];
+$pass = $_POST['password'];
+
+$sql = "SELECT * FROM users WHERE username = '$user' AND password = '$pass'";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    $_SESSION['user'] = $user;
+    echo "ยินดีต้อนรับ " . $user;
+} else {
+    echo "เข้าสู่ระบบไม่สำเร็จ: " . $sql;
+}</pre>
+    </div>
+    <details class="result"><summary>เฉลยที่ Gemini ควรตรวจพบ (สำหรับวิทยากร)</summary><div class="result-body">
+      <p><b>Critical:</b> ① SQL Injection — ต่อ string ตรง ๆ ต้องใช้ prepared statement ② เก็บ/เทียบรหัสผ่านแบบ plaintext — ต้องใช้ <code class="inline">password_hash()</code> / <code class="inline">password_verify()</code> <b>High:</b> ③ XSS — echo ค่า <code class="inline">$user</code> โดยไม่ escape ④ Information Disclosure — โชว์ SQL statement เมื่อ login ล้มเหลว <b>เพิ่มเติมที่มักได้แถม:</b> ไม่มี CSRF token, ไม่มี rate limiting, ไม่ regenerate session id หลัง login — ถ้า AI ของผู้เรียนตรวจพบครบ 4 จุดหลัก = ผ่าน</p>
+    </div></details>
+
+    <h3><span class="h3-bar"></span>6.3 Debug จาก Error / Stack Trace</h3>
+    <div class="prompt-card dev">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DEV-03</span><span class="pc-title">วิเคราะห์บั๊กแบบมีสมมติฐาน</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>ช่วย debug ปัญหานี้แบบคิดทีละขั้นตอน
+
+อาการ: <span class="ph">[เช่น หน้ารายงานแสดงข้อมูลซ้ำ 2 ชุด เฉพาะเดือนที่มีข้อมูลข้ามปี]</span>
+Error/Log:
+<span class="ph">[วาง error message / stack trace / query log]</span>
+โค้ดที่เกี่ยวข้อง:
+<span class="ph">[วางเฉพาะส่วนที่เกี่ยว — ตัดข้อมูลลับออก]</span>
+สภาพแวดล้อม: PHP <span class="ph">[8.2]</span>, MySQL <span class="ph">[8.0]</span>, <span class="ph">[XAMPP/Linux]</span>
+
+ขั้นตอนที่ต้องการ:
+1) ตั้งสมมติฐานสาเหตุที่เป็นไปได้ เรียงตามความน่าจะเป็น (อย่างน้อย 3 ข้อ)
+2) วิธีพิสูจน์แต่ละสมมติฐาน (คำสั่ง/จุดที่ให้ log เพิ่ม)
+3) เมื่อระบุสาเหตุแล้ว — โค้ดแก้ไข + อธิบายว่าทำไมถึงเกิด
+4) วิธีป้องกันไม่ให้เกิดซ้ำ (test case ที่ควรเพิ่ม)</pre>
+    </div>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>อย่าถามว่า "โค้ดผิดตรงไหน" เฉย ๆ:</strong> การบังคับให้ตั้ง "สมมติฐาน + วิธีพิสูจน์" เลียนแบบกระบวนการ debug ของวิศวกรจริง — ได้ทั้งคำตอบและวิธีคิด และลดโอกาส AI ฟันธงผิดทาง</p></div></div>
+
+    <h3><span class="h3-bar"></span>6.4 Refactor Legacy Code</h3>
+    <div class="prompt-card dev">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DEV-04</span><span class="pc-title">อธิบาย + Refactor โค้ดเก่าอย่างปลอดภัย</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>โค้ดต่อไปนี้เป็น legacy PHP อายุ ~10 ปี ไม่มีเอกสาร ไม่มีคนเขียนอยู่แล้ว:
+---
+<span class="ph">[วางโค้ด legacy]</span>
+---
+
+ทำตามลำดับ (ห้ามข้ามขั้น):
+1) อธิบายว่าโค้ดนี้ทำอะไร เป็นภาษาไทย ทีละส่วน (ยังห้ามแก้)
+2) ระบุ business logic ที่ซ่อนอยู่ ที่ต้องคงพฤติกรรมเดิม 100%
+3) ระบุจุดเสี่ยง: deprecated function (mysql_*, ereg), ช่องโหว่, magic number
+4) Refactor เป็น PHP 8.2: PDO, type declaration, แยกฟังก์ชัน —
+   โดยพฤติกรรมภายนอกต้องเหมือนเดิมทุกกรณี
+5) รายการ test case ที่ต้องรันเทียบก่อน-หลัง เพื่อพิสูจน์ว่าพฤติกรรมไม่เปลี่ยน</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>6.5 สร้าง Unit Test (PHPUnit)</h3>
+    <div class="prompt-card dev">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DEV-05</span><span class="pc-title">Test Suite ครอบคลุม Edge Case</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>เขียน PHPUnit test สำหรับฟังก์ชัน/คลาสต่อไปนี้:
+---
+<span class="ph">[วางโค้ด]</span>
+---
+
+ข้อกำหนด:
+1) ครอบคลุม: Happy path, Boundary (ค่าต่ำสุด/สูงสุด/ศูนย์),
+   Invalid input (null, ค่าว่าง, ชนิดผิด, ตัวอักษรไทย/พิเศษ), Exception
+2) ตั้งชื่อ test อธิบายพฤติกรรม: test_ควรปฏิเสธเมื่อวันที่คืนก่อนวันยืม()
+3) ใช้ dataProvider สำหรับกรณีที่ input หลายชุด
+4) Mock การเชื่อมต่อฐานข้อมูล/ภายนอก — test ต้องรันได้โดยไม่ต้องมี DB จริง
+5) ท้ายไฟล์: ตารางสรุป coverage — กรณีไหนทดสอบแล้ว กรณีไหนทดสอบไม่ได้เพราะอะไร</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>6.6 เอกสารโค้ดอัตโนมัติ</h3>
+    <div class="prompt-card dev">
+      <div class="pc-head"><span class="pc-tag">PROMPT · DEV-06</span><span class="pc-title">PHPDoc + README จากโค้ดจริง</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>จากโค้ด/ไฟล์ที่แนบ จงสร้างเอกสาร 2 ชุด:
+
+ชุดที่ 1 — PHPDoc: เติม docblock ให้ทุกคลาส/เมธอด
+(@param, @return, @throws) คำอธิบายภาษาไทย คืนโค้ดเต็มพร้อม docblock
+
+ชุดที่ 2 — README.md สำหรับโมดูลนี้:
+ภาพรวม | การติดตั้ง | ตัวอย่างการเรียกใช้ | ตาราง config |
+โครงสร้างไฟล์ | ข้อจำกัดที่พบในโค้ด
+
+ห้ามเดาความสามารถที่ไม่มีในโค้ด — เอกสารต้องตรงกับโค้ดจริงเท่านั้น</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>6.7 งานจุกจิกที่ AI ทำได้ใน 10 วินาที</h3>
+    <div class="grid c2">
+      <div class="mini-card"><div class="mc-icon">🔤</div><h4>Regex</h4><p>"เขียน regex ตรวจเบอร์มือถือไทย 10 หลักขึ้นต้น 06/08/09 พร้อมอธิบายทีละส่วน และ test case 5 กรณี"</p></div>
+      <div class="mini-card"><div class="mc-icon">⏰</div><h4>Cron Expression</h4><p>"cron สำหรับ ทุกวันจันทร์-ศุกร์ เวลา 18:30 และอธิบายว่าแต่ละช่องหมายถึงอะไร"</p></div>
+      <div class="mini-card"><div class="mc-icon">🔁</div><h4>แปลงข้อมูลข้ามฟอร์แมต</h4><p>"แปลง JSON นี้เป็น INSERT statement / CSV (UTF-8 BOM) / PHP array" — งาน ETL จิ๋วเสร็จทันที</p></div>
+      <div class="mini-card"><div class="mc-icon">🌏</div><h4>แปลงภาษา/เฟรมเวิร์ก</h4><p>"แปลงฟังก์ชัน Python นี้เป็น PHP 8.2 พฤติกรรมเหมือนเดิม ระบุจุดที่พฤติกรรมสองภาษาต่างกัน"</p></div>
+    </div>
+
+    <h3><span class="h3-bar"></span>6.8 Gemini Code Assist ใน VS Code</h3>
+    <div class="steps">
+      <div class="step"><div><b>ติดตั้ง</b><p>VS Code → Extensions → ค้นหา <code class="inline">Gemini Code Assist</code> → Install → Sign in ด้วยบัญชี Google (บัญชีองค์กร ถ้ามี) — มีระดับใช้ฟรีสำหรับนักพัฒนารายบุคคล</p></div></div>
+      <div class="step"><div><b>Chat ในบริบทโปรเจกต์</b><p>เปิดแผง Chat แล้วถามได้เลย — จุดต่างจากเว็บคือ Code Assist มองเห็นไฟล์ที่เปิดอยู่/โปรเจกต์ ทำให้ถาม "ฟังก์ชันนี้ถูกเรียกจากไหนบ้าง" หรือ "เพิ่ม validation ให้ฟอร์มนี้" ได้ตรงบริบท</p></div></div>
+      <div class="step"><div><b>Inline Suggestion</b><p>พิมพ์คอมเมนต์อธิบายสิ่งที่ต้องการ เช่น <code class="inline">// ฟังก์ชันแปลงวันที่ ค.ศ. เป็น พ.ศ. รูปแบบ d/m/Y</code> แล้วรอ ghost text → กด Tab รับ / Esc ปฏิเสธ</p></div></div>
+      <div class="step"><div><b>Smart Actions</b><p>คลุมโค้ด → คลิกขวา → Gemini: <b>Explain this</b> / <b>Generate unit tests</b> / <b>Fix</b> — เหมาะกับตอนอ่านโค้ดคนอื่นหรือ legacy</p></div></div>
+      <div class="step"><div><b>กติกาองค์กร</b><p>ตรวจนโยบายบริษัทก่อนเปิดใช้กับ repo งานจริง — โหมดองค์กร (Standard/Enterprise) มีการควบคุมข้อมูลต่างจากโหมดบุคคลฟรี</p></div></div>
+    </div>
+
+    <h3><span class="h3-bar"></span>6.9 Gemini CLI — Agent ใน Terminal</h3>
+    <p>Gemini CLI เป็นเครื่องมือ open-source ให้สั่งงานโมเดลจาก Terminal แบบ Agent: อ่านไฟล์ในโปรเจกต์ รันคำสั่ง (เมื่ออนุญาต) และทำงานหลายขั้นตอนต่อเนื่อง — เหมาะกับงานอัตโนมัติซ้ำ ๆ เช่น สรุป diff, ไล่แก้ตามแพตเทิร์น, สร้างไฟล์เอกสารจากโค้ด</p>
+    <div class="prompt-card dev code-card">
+      <div class="pc-head"><span class="pc-tag">EXAMPLE · CLI</span><span class="pc-title">ติดตั้งและใช้งานเบื้องต้น</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre><span class="cm"># ติดตั้ง (ต้องมี Node.js 20+)</span>
+npm install -g @google/gemini-cli
+gemini            <span class="cm"># ครั้งแรกจะให้ล็อกอิน Google</span>
+
+<span class="cm"># ตัวอย่างการใช้ในโฟลเดอร์โปรเจกต์</span>
+gemini "สรุปโครงสร้างโปรเจกต์นี้ และไฟล์ไหนคือจุดเริ่มต้นของระบบ"
+gemini "หา query ที่เสี่ยง SQL injection ในโฟลเดอร์ api/ แล้วรายงานเป็นตาราง"</pre>
+    </div>
+    <div class="callout warn"><div class="co-icon">⚠️</div><div><p><strong>Agent มีสิทธิ์เท่าที่เรายอม:</strong> อ่านทุกคำสั่งที่ Agent ขออนุมัติก่อนกดยืนยัน โดยเฉพาะคำสั่งเขียนไฟล์/ลบไฟล์/ติดตั้งแพ็กเกจ และห้ามรันในโฟลเดอร์ที่มีไฟล์ credential (.env) โดยไม่จำเป็น</p></div></div>
+
+    <div class="dodont">
+      <div class="dd do"><h4>✅ Programmer ควรทำ</h4><ul>
+        <li>ล็อกเวอร์ชันภาษา/ไลบรารีใน Prompt เสมอ — กันได้ทั้งโค้ดล้าสมัยและ API ที่ไม่มีจริง</li>
+        <li>รัน + เขียน test ทุกครั้งก่อน merge โค้ดที่ AI ช่วยเขียน</li>
+        <li>ใช้ AI review โค้ดตัวเองก่อนส่ง PR — ลดรอบ review ของทีม</li>
+        <li>ตรวจ License เมื่อให้ AI เขียนตามไลบรารี/ตัวอย่างเฉพาะทาง</li>
+      </ul></div>
+      <div class="dd dont"><h4>⛔ Programmer ห้ามทำ</h4><ul>
+        <li>วาง Source code ของลูกค้า, API key, .env, connection string ลงบัญชีส่วนตัว</li>
+        <li>Copy-paste โค้ดที่ "ดูเหมือนใช้ได้" เข้า Production โดยไม่อ่าน — AI มโนชื่อฟังก์ชัน/พารามิเตอร์ได้</li>
+        <li>เชื่อคำอธิบาย API เวอร์ชันล่าสุดโดยไม่เทียบ docs จริง</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 7 : PM ================= -->
+  <section id="s7" class="role-pm">
+    <div class="sec-head"><div class="sec-num" style="color:var(--pm)">07</div><h2>Gemini สำหรับ Project Manager (PM)</h2></div>
+    <p class="sec-desc">งานของ PM คือการเปลี่ยนความไม่แน่นอนให้เป็นแผนที่ทีมเดินตามได้ — Gemini ช่วยลดเวลางานเอกสารบริหารโครงการ (Charter, WBS, Risk, รายงาน) ได้มากกว่าครึ่ง แต่หลักเหล็กคือ <strong>ตัวเลขประมาณการจาก AI เป็นเพียง "ร่างตั้งต้น" — Commitment ต้องมาจากทีมจริงเท่านั้น</strong></p>
+
+    <h3><span class="h3-bar"></span>7.1 AI ช่วยอะไรได้ในแต่ละ Phase</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>Phase</th><th>งานที่ Gemini ช่วยได้ดี</th><th>Prompt ในบทนี้</th></tr>
+      <tr><td><b>Initiation</b></td><td>ร่าง Project Charter, วิเคราะห์ Stakeholder, ตั้งตัวชี้วัดความสำเร็จ</td><td>PM-01</td></tr>
+      <tr><td><b>Planning</b></td><td>แตก WBS + ประมาณการ, สร้าง Timeline/Gantt, จัดทำ Risk Register</td><td>PM-02, PM-03, PM-04</td></tr>
+      <tr><td><b>Execution</b></td><td>สรุปประชุม, ร่างการสื่อสารถึงทีม/ผู้บริหาร, ติดตามงาน</td><td>PM-05, PM-07</td></tr>
+      <tr><td><b>Monitoring</b></td><td>รายงานสถานะรายสัปดาห์, ประเมิน Change Request, วิเคราะห์ความเสี่ยงใหม่</td><td>PM-05, PM-06</td></tr>
+      <tr><td><b>Closing</b></td><td>Lesson Learned, Go-live checklist, เอกสารส่งมอบ</td><td>Prompt Library บท 13</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>7.2 ร่าง Project Charter จากข้อมูลดิบ</h3>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">PROMPT · PM-01</span><span class="pc-title">Project Charter 1 หน้า พร้อมจุดที่ต้องยืนยัน</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ Project Manager มืออาชีพด้านโครงการพัฒนาซอฟต์แวร์องค์กร
+
+จากข้อมูลโครงการต่อไปนี้ จงร่าง Project Charter ความยาว 1 หน้า:
+<span class="ph">[วางข้อมูล: ชื่อโครงการ, ที่มา/ปัญหา, ผู้สนับสนุน (Sponsor), กรอบงบประมาณ, กรอบเวลา]</span>
+
+หัวข้อบังคับ:
+1) วัตถุประสงค์ + ตัวชี้วัดความสำเร็จที่วัดได้จริง อย่างน้อย 3 ตัว
+   (เช่น "ลดเวลาทำรายการจาก X เหลือ Y นาที" ไม่ใช่ "สะดวกขึ้น")
+2) ขอบเขต In-scope / Out-of-scope อย่างละ 5 ข้อ (กัน Scope Creep)
+3) ตาราง Stakeholder หลัก: บทบาท | ความคาดหวัง | ระดับอิทธิพล
+4) Milestone หลัก + กรอบเวลา (วันที่แบบ พ.ศ.)
+5) สมมติฐานและข้อจำกัด (Assumptions / Constraints)
+6) ความเสี่ยงเบื้องต้น 5 อันดับแรก
+
+กติกา: ข้อมูลใดไม่มีในโจทย์ ให้เขียน [ต้องยืนยันกับ Sponsor]
+ห้ามเดาเป็นตัวเลขหรือวันที่เด็ดขาด</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>7.3 แตกงานเป็น WBS พร้อมประมาณการ</h3>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">PROMPT · PM-02</span><span class="pc-title">WBS 3 ระดับ + Effort + Dependency</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>จาก Requirement/BRD ที่แนบ จงแตกงานเป็น WBS
+ทีมที่มี: <span class="ph">[เช่น SA 1, Developer 3, DBA 1, Tester 1]</span>
+
+ข้อกำหนด:
+1) แตก 3 ระดับ: Phase → Deliverable → Work Package
+   (งานย่อยต้องไม่เกิน 5 วันทำการต่อชิ้น — ถ้าเกินให้แตกต่อ)
+2) ตาราง: รหัส WBS | งาน | ผู้รับผิดชอบ (role) | Effort (man-day) |
+   Dependency (รหัสงานที่ต้องเสร็จก่อน)
+3) ทุกตัวเลข Effort ต้องมีสมมติฐานกำกับ (เช่น "ถ้า API ฝั่ง vendor พร้อม")
+4) ระบุว่างานใดทำขนานกันได้ / งานใดอยู่บนเส้นทางวิกฤต (Critical Path)
+5) ปิดท้าย: ตรวจสอบงานที่มักถูกลืม — Data Migration, UAT,
+   Training ผู้ใช้, เอกสารส่งมอบ, Go-live Support — ใส่ครบหรือยัง
+
+หมายเหตุท้ายตาราง: "ประมาณการเริ่มต้นโดย AI — ต้องผ่านการ Review
+โดยทีมผู้ปฏิบัติจริงก่อนใช้ Commit กับผู้บริหาร"</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>7.4 สร้าง Timeline เป็น Gantt Chart (Mermaid)</h3>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">PROMPT · PM-03</span><span class="pc-title">WBS → Mermaid Gantt พร้อม Critical Path</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>จาก WBS ต่อไปนี้ จงสร้าง Timeline เป็น Mermaid Gantt chart:
+<span class="ph">[วาง WBS + วันเริ่มโครงการ + ข้อจำกัด เช่น ช่วงปิดระบบ/วันหยุดยาว]</span>
+
+ข้อกำหนด:
+1) ใช้ syntax: gantt, dateFormat YYYY-MM-DD, excludes weekends
+2) จัด section ตาม Phase
+3) ใส่ลำดับงานด้วย after ตาม Dependency ใน WBS
+4) งานบนเส้นทางวิกฤตให้ใส่ tag crit
+5) Milestone สำคัญ (อนุมัติ BRD, UAT ผ่าน, Go-live) ใส่เป็น milestone
+
+ส่งเฉพาะโค้ด Mermaid ใน code block เดียว
+ฉันจะนำไป render ที่ mermaid.live และแปะในเอกสารโครงการ</pre>
+    </div>
+    <details class="result"><summary>ตัวอย่างผลลัพธ์ที่คาดหวัง (ย่อ)</summary><div class="result-body">
+      <pre>gantt
+  title ระบบยืม-คืนอุปกรณ์ IT — แผนหลัก
+  dateFormat YYYY-MM-DD
+  excludes weekends
+  section Phase 1 วิเคราะห์
+  เก็บ Requirement          :a1, 2569-09-01, 5d
+  อนุมัติ BRD               :milestone, m1, after a1, 0d
+  section Phase 2 พัฒนา
+  ออกแบบฐานข้อมูล           :b1, after m1, 4d
+  พัฒนาโมดูลยืม-คืน          :crit, b2, after b1, 10d
+  พัฒนารายงาน               :b3, after b1, 6d
+  section Phase 3 ส่งมอบ
+  UAT                       :crit, c1, after b2, 5d
+  Go-live                   :milestone, after c1, 0d</pre>
+      <p>นำไปวางที่ <code class="inline">mermaid.live</code> จะได้แผนภูมิแท่งเวลาพร้อมงาน Critical Path เน้นสีแดง — ปรับวันแล้ว export PNG แปะใน Google Docs/Slides ได้ทันที</p>
+    </div></details>
+
+    <h3><span class="h3-bar"></span>7.5 จัดทำ Risk Register</h3>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">PROMPT · PM-04</span><span class="pc-title">ทะเบียนความเสี่ยงแบบให้คะแนน + แผนรับมือ</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>สร้าง Risk Register สำหรับโครงการ: <span class="ph">[อธิบายโครงการสั้น ๆ + บริบทสำคัญ]</span>
+
+ครอบคลุมความเสี่ยงอย่างน้อย 4 ด้าน:
+เทคนิค | ทรัพยากร/บุคลากร | ผู้ขาย-จัดซื้อ | ความปลอดภัยข้อมูล (รวม PDPA)
+
+ตาราง: ID | ความเสี่ยง | สาเหตุ | โอกาส (1-5) | ผลกระทบ (1-5) |
+คะแนน (โอกาส×ผลกระทบ) | กลยุทธ์ (Avoid/Mitigate/Transfer/Accept) |
+แผนรับมือ | Owner | สัญญาณเตือน (Trigger)
+
+กติกา:
+- อย่างน้อย 12 รายการ เรียงจากคะแนนมากไปน้อย
+- ความเสี่ยงต้องเฉพาะเจาะจงกับโครงการนี้ ห้ามเขียนกลาง ๆ
+  ("ทีมลาออก" ❌ → "Developer หลักที่ถือโมดูล X มีคนเดียว" ✅)
+- แผนรับมือต้องลงมือทำได้จริง ระบุว่าใครทำ เมื่อไร</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>7.6 รายงานสถานะรายสัปดาห์ถึงผู้บริหาร</h3>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">PROMPT · PM-05</span><span class="pc-title">โน้ตดิบจากทีม → Status Report ฉบับผู้บริหาร</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>แปลงบันทึกความคืบหน้าดิบต่อไปนี้ เป็นรายงานสถานะรายสัปดาห์ถึงผู้บริหาร:
+<span class="ph">[วางโน้ตดิบ / ข้อความจากทีมใน chat / minutes ประชุม stand-up]</span>
+
+รูปแบบบังคับ:
+1) สถานะรวม: 🟢 ตามแผน / 🟡 เฝ้าระวัง / 🔴 วิกฤต + เหตุผล 1 บรรทัด
+2) สรุปผู้บริหาร 3 bullet — ภาษาไม่เทคนิค เน้นผลกระทบธุรกิจ
+3) งานที่เสร็จสัปดาห์นี้ / แผนสัปดาห์หน้า (อย่างละไม่เกิน 5 ข้อ)
+4) ประเด็นที่ต้องการการตัดสินใจ: ใคร | ตัดสินใจเรื่องอะไร | ภายในวันที่
+5) ความเสี่ยง/ปัญหาใหม่ที่เพิ่งพบ
+
+กติกา: ห้ามกลบข่าวร้าย — ถ้างานล่าช้าให้บอกตรง ๆ
+พร้อมเสนอทางเลือกแก้ไขอย่างน้อย 2 ทาง (ไม่ใช่แค่รายงานปัญหา)</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>7.7 ประเมิน Change Request ก่อนเข้า CCB</h3>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">PROMPT · PM-06</span><span class="pc-title">วิเคราะห์ผลกระทบ + ทางเลือก 3 ทาง</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>ประเมินคำขอเปลี่ยนแปลง (Change Request) ต่อไปนี้:
+CR: <span class="ph">[รายละเอียดสิ่งที่ผู้ใช้ขอเพิ่ม/แก้]</span>
+สถานะโครงการปัจจุบัน: <span class="ph">[เช่น พัฒนาไปแล้ว 60%, เหลือเวลา 6 สัปดาห์, ทีมเต็มมือ]</span>
+
+วิเคราะห์ตามลำดับ:
+1) ผลกระทบ 5 ด้าน: Scope | Schedule | Cost | Quality | Security
+2) ทางเลือก 3 ทาง พร้อมข้อดี-ข้อเสีย:
+   ก) รับเต็มในเฟสนี้  ข) รับบางส่วน / เลื่อนเข้า Phase 2  ค) ปฏิเสธ
+3) คำถามที่ PM ต้องถามผู้ขอ ก่อนตัดสินใจ (อย่างน้อย 5 ข้อ)
+4) ร่างคำตอบอย่างเป็นทางการถึงผู้ขอ — สุภาพ ตรงไปตรงมา
+   อ้างอิงผลกระทบเป็นข้อเท็จจริง ไม่ใช้อารมณ์</pre>
+    </div>
+
+    <h3><span class="h3-bar"></span>7.8 สื่อสารข่าวยาก — 3 กลุ่มผู้รับ 3 ฉบับ</h3>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">PROMPT · PM-07</span><span class="pc-title">สื่อสารเรื่อง Delay/ปัญหา แยกตามผู้รับ</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>ช่วยร่างการสื่อสารสถานการณ์: <span class="ph">[เช่น โครงการจะล่าช้า 3 สัปดาห์
+เพราะ API ของ vendor ยังไม่พร้อม]</span>
+
+ร่าง 3 ฉบับ แยกตามผู้รับ:
+1) ถึงผู้บริหาร (อีเมล สั้น): ผลกระทบเชิงธุรกิจ + ทางเลือก +
+   สิ่งที่ขอให้ตัดสินใจ
+2) ถึงทีมงาน (ข้อความในกลุ่ม): ตรงไปตรงมา + แผนปรับการทำงาน +
+   ให้กำลังใจแบบไม่เสแสร้ง
+3) ถึงผู้ใช้/หน่วยงานที่รอระบบ: ขอโทษอย่างมืออาชีพ + กำหนดการใหม่ +
+   ช่องทางติดตามความคืบหน้า
+
+กติกาทุกฉบับ: ใช้ข้อเท็จจริง ห้ามโทษตัวบุคคลหรือหน่วยงานอื่น
+น้ำเสียงรับผิดชอบ ไม่แก้ตัว</pre>
+    </div>
+
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>คู่หูของ PM ใน Workspace:</strong> เปิด <b>"Take notes for me"</b> ใน Google Meet ทุกการประชุม → ได้ minutes อัตโนมัติ แล้วส่งต่อให้ PM-05 แปลงเป็นรายงานสถานะ · ใช้ <code class="inline">@</code>-mention ใน Docs ดึงไฟล์ BRD/แผนเก่ามาเทียบ (บทที่ 8) · งานเทียบเครื่องมือ/ผู้ขาย ใช้ Deep Research (บท 9.2)</p></div></div>
+
+    <div class="dodont">
+      <div class="dd do"><h4>✅ PM ควรทำ</h4><ul>
+        <li>ใช้ AI ร่าง → ทีมจริง Review ตัวเลข → ค่อย Commit กับผู้บริหาร (ตามลำดับนี้เสมอ)</li>
+        <li>เก็บ Prompt รายงานสถานะเป็น Gem "Weekly Status Writer" — รายงานทุกสัปดาห์ format เดียวกัน (Instructions ฉบับพร้อมใช้: บท 10)</li>
+        <li>ให้ AI เล่นบท "ผู้บริหารขี้สงสัย" ซ้อมตอบคำถามก่อนประชุม Steering จริง</li>
+        <li>ใช้ Risk Register ที่ AI ร่าง เป็นจุดตั้งต้นให้ทีมช่วยกันเติม ไม่ใช่ฉบับสุดท้าย</li>
+      </ul></div>
+      <div class="dd dont"><h4>⛔ PM ห้ามทำ</h4><ul>
+        <li>วางข้อมูลสัญญา ราคา vendor เงินเดือนทีม หรือข้อมูลประเมินบุคคล ลง AI บัญชีส่วนตัว</li>
+        <li>ส่งตัวเลข Effort/วันส่งมอบที่ AI ประมาณการ ให้ผู้บริหารโดยทีมยังไม่ได้ยืนยัน</li>
+        <li>ใช้ AI เขียนรายงานให้ "ดูดี" จนกลบสัญญาณปัญหา — รายงานเขียวปลอมพังทีหลังเสมอ</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 8 : WORKSPACE ================= -->
+  <section id="s8">
+    <div class="sec-head"><div class="sec-num">08</div><h2>Gemini × Google Workspace</h2></div>
+    <p class="sec-desc">จุดแข็งเฉพาะตัวของ Gemini เทียบกับ AI อื่นคือการฝังอยู่ในเครื่องมือที่ใช้ทุกวัน — ไม่ต้อง copy ไป-มา เปิด Side panel (ไอคอน ✦ มุมขวาบน) ในแอปที่รองรับได้เลย <em>(ฟีเจอร์ขึ้นกับแผน Workspace ขององค์กร)</em></p>
+
+    <h3><span class="h3-bar"></span>8.1 ตารางการใช้งานต่อแอป</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>แอป</th><th>งานเด่นสำหรับสายเทคนิค</th><th>ตัวอย่างคำสั่งในช่อง Side panel</th></tr>
+      <tr><td><b>Docs</b></td><td>ร่าง BRD/คู่มือ, ปรับโทนทางการ, สรุปเอกสารยาว</td><td>"สรุปเอกสารนี้เป็น executive summary 10 บรรทัด สำหรับผู้บริหารที่ไม่ใช่สายไอที"</td></tr>
+      <tr><td><b>Sheets</b></td><td>สร้างสูตรซับซ้อน, อธิบายสูตรเดิม, วิเคราะห์ข้อมูล, สร้างตารางแผนงาน</td><td>"เขียนสูตรนับจำนวน ticket ที่สถานะ 'เกินกำหนด' ของเดือนนี้ จากคอลัมน์ B และ D"</td></tr>
+      <tr><td><b>Gmail</b></td><td>สรุป thread ยาว, ร่างเมลตอบลูกค้า/vendor, แปลไทย-อังกฤษ</td><td>"สรุป thread นี้: ตกลงกันว่าอะไร ใครต้องทำอะไร ภายในเมื่อไร"</td></tr>
+      <tr><td><b>Drive</b></td><td>ถามข้ามหลายไฟล์, หาไฟล์จากคำอธิบาย</td><td>"จากไฟล์ TOR ทั้ง 3 ฉบับในโฟลเดอร์นี้ เงื่อนไข SLA ต่างกันอย่างไร ทำเป็นตารางเทียบ"</td></tr>
+      <tr><td><b>Meet</b></td><td>จดบันทึกการประชุมอัตโนมัติ ("Take notes for me") + สรุป action item</td><td>เปิดก่อนเริ่มประชุมเก็บ Requirement — SA ได้ minutes ทันทีที่จบ</td></tr>
+      <tr><td><b>Slides</b></td><td>ร่างสไลด์นำเสนอระบบ, สร้างภาพประกอบ</td><td>"สร้างโครงสไลด์ 8 หน้า นำเสนอระบบใหม่ต่อผู้บริหาร เน้น ROI"</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>8.2 เทคนิค @-mention ไฟล์</h3>
+    <p>ใน Side panel ของ Docs/Gmail พิมพ์ <code class="inline">@</code> ตามด้วยชื่อไฟล์ใน Drive เพื่อดึงไฟล์นั้นเป็นบริบท เช่น <em>"เทียบข้อกำหนดใน <code class="inline">@BRD-ระบบยืมคืน</code> กับ <code class="inline">@สัญญาจ้างพัฒนา</code> — มีข้อไหนใน BRD ที่เกินขอบเขตสัญญา"</em> — งาน cross-document ที่เคยใช้เวลาครึ่งวัน เหลือไม่กี่นาที</p>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>สำหรับ Sheets สายข้อมูล:</strong> ขอให้ Gemini "วิเคราะห์ข้อมูลในชีตนี้ หา insight 5 ข้อพร้อมสร้างกราฟ" ได้ — เหมาะกับไฟล์ log/รายงาน ticket ที่ export มาจากระบบ ก่อนนำผลไปทำ Dashboard จริงด้วย Chart.js</p></div></div>
+  </section>
+
+  <!-- ================= SECTION 9 : ADVANCED ================= -->
+  <section id="s9">
+    <div class="sec-head"><div class="sec-num">09</div><h2>ฟีเจอร์ขั้นสูง &amp; Gemini API</h2></div>
+    <p class="sec-desc">บทนี้คือเส้นแบ่งระหว่าง "ผู้ใช้" กับ "ผู้ใช้ระดับ Advanced" — สร้างผู้ช่วยเฉพาะทางของทีม (Gems), ค้นคว้าเชิงลึก (Deep Research), และดึงพลังโมเดลเข้าระบบของเราเองผ่าน API</p>
+
+    <h3><span class="h3-bar"></span>9.1 Gems — ผู้ช่วยเฉพาะทางประจำทีม</h3>
+    <p>Gem = Gemini ที่ถูกตั้งค่า System Instruction ถาวร ใช้ซ้ำได้ แชร์ให้ทีมได้ — คิดง่าย ๆ คือ "Prompt มาตรฐานของทีมที่ไม่ต้องพิมพ์ซ้ำ"</p>
+    <div class="steps">
+      <div class="step"><div><b>เปิดหน้า Gems</b><p>Gemini App → เมนู <b>Gems</b> (Explore Gems) → <b>New Gem</b></p></div></div>
+      <div class="step"><div><b>เขียน Instructions</b><p>ใช้โครง R-C-T-F-C จากบทที่ 3 — ยิ่งระบุรูปแบบผลลัพธ์ชัด Gem ยิ่งนิ่ง แนบไฟล์อ้างอิงได้ (เช่น Coding Standard, Template เอกสารขององค์กร)</p></div></div>
+      <div class="step"><div><b>ทดสอบใน Preview → Save</b><p>ลองอย่างน้อย 3 กรณี: งานปกติ, ข้อมูลไม่ครบ (Gem ต้องถามกลับ), ข้อมูลหลอก (Gem ต้องไม่มโน)</p></div></div>
+      <div class="step"><div><b>แชร์ให้ทีม</b><p>แชร์ลิงก์ Gem ได้เหมือนแชร์ Google Docs — ทีมได้มาตรฐานเดียวกันทันที</p></div></div>
+    </div>
+
+    <div class="prompt-card gem">
+      <div class="pc-head"><span class="pc-tag">GEM · TEMPLATE</span><span class="pc-title">ตัวอย่าง Instructions — Gem "SQL Reviewer" ประจำทีม</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ "SQL Reviewer" ผู้เชี่ยวชาญ MySQL 8 ประจำทีมพัฒนา
+
+ทุกครั้งที่ผู้ใช้ส่ง SQL หรือโค้ดที่มี SQL ให้ทำตามลำดับ:
+1) ตรวจความถูกต้องของ syntax กับ MySQL 8
+2) ประเมิน performance: ชี้จุด non-sargable, SELECT *, query ใน loop,
+   index ที่ควรมี
+3) ตรวจความเสี่ยง SQL Injection ถ้าเป็นโค้ดแอปพลิเคชัน
+   (ต้องเป็น PDO prepared statement เท่านั้น)
+4) เสนอเวอร์ชันปรับปรุง พร้อมเหตุผลสั้น กระชับ
+
+รูปแบบคำตอบ (บังคับ):
+- ตารางสรุป: ลำดับ | ปัญหา | ระดับ (Critical/High/Medium/Low) | วิธีแก้
+- ตามด้วยโค้ด/SQL ฉบับแก้ไข
+- ถ้าไม่มีปัญหา ตอบสั้น ๆ ว่า "ผ่านการตรวจสอบ" พร้อมข้อสังเกต (ถ้ามี)
+
+กติกา:
+- ตอบภาษาไทย ศัพท์เทคนิคเป็นอังกฤษได้
+- ถ้าไม่เห็น schema ที่เกี่ยวข้อง ให้ถามขอ SHOW CREATE TABLE ก่อน ห้ามเดา
+- ห้ามแนะนำให้ปิด security control เพื่อความเร็ว</pre>
+    </div>
+    <div class="callout best"><div class="co-icon">✅</div><div><p><strong>ไอเดีย Gem สำหรับ 4 สายงาน:</strong> SA → "BRD Formatter" (แนบ Template องค์กร) · DBA → "SQL Reviewer" + "Migration Writer" · Dev → "PHP Standard ทีมเรา" + "Commit Message Writer" · PM → "Weekly Status Writer" (แนบ Template รายงานองค์กร) — ตั้งเป้าให้แต่ละทีมมี Gem ใช้งานจริงอย่างน้อย 1 ตัวหลังจบอบรม (เป็นการบ้าน Workshop) · Instructions ฉบับเต็มพร้อมใช้ของทุกตำแหน่ง รวม Tester และ IT Support + ขั้นตอนทดสอบและขึ้น Production อยู่ใน<b>บทที่ 10</b></p></div></div>
+
+    <h3><span class="h3-bar"></span>9.2 Deep Research — ค้นคว้าเชิงลึกอัตโนมัติ</h3>
+    <p>Deep Research คือโหมดที่ Gemini <strong>วางแผนการค้น → ค้นเว็บหลายสิบแหล่ง → อ่าน → สังเคราะห์เป็นรายงานพร้อมอ้างอิง</strong> ใช้เวลาราว 5–15 นาที เหมาะกับงานที่ต้อง "เทียบของหลายเจ้า/หลายแนวทาง" ก่อนตัดสินใจ</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>สายงาน</th><th>ตัวอย่างโจทย์ Deep Research</th></tr>
+      <tr><td><b>SA</b></td><td>"เปรียบเทียบแนวทางระบบ e-Signature ที่รองรับกฎหมายไทย (ETDA): ทางเลือก build vs buy, ผู้ให้บริการหลัก, ข้อจำกัด, ต้นทุนคร่าว ๆ — สรุปเป็นตารางเทียบพร้อมข้อเสนอแนะ"</td></tr>
+      <tr><td><b>DBA</b></td><td>"แนวปฏิบัติล่าสุดการทำ High Availability ของ MySQL 8 (Replication vs InnoDB Cluster vs Galera): ข้อดี-ข้อเสีย, ความซับซ้อน, เหมาะกับองค์กรขนาดกลาง"</td></tr>
+      <tr><td><b>Dev</b></td><td>"เปรียบเทียบไลบรารีสร้าง PDF ภาษาไทยใน PHP (TCPDF, mPDF, Dompdf): การรองรับฟอนต์ไทย, performance, ความถี่การอัปเดต, ข้อจำกัด license"</td></tr>
+      <tr><td><b>PM</b></td><td>"เปรียบเทียบเครื่องมือบริหารโครงการซอฟต์แวร์สำหรับทีม 10–20 คน (Jira, ClickUp, OpenProject, Redmine): ค่าใช้จ่าย, ติดตั้งเองในองค์กร (self-host) ได้หรือไม่, การเชื่อมต่อ Google Workspace — ตารางเทียบพร้อมคำแนะนำ"</td></tr>
+    </table></div>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>เทคนิคสั่ง Deep Research:</strong> ระบุ ① ขอบเขต ② เกณฑ์เปรียบเทียบ ③ รูปแบบผลลัพธ์ (ตาราง + ข้อเสนอแนะ) — และตรวจแผนการค้น (Research plan) ที่ระบบเสนอก่อนกดเริ่ม แก้แผนได้เพื่อให้ตรงโจทย์ตั้งแต่ต้น ผลลัพธ์ส่งออกเป็น Google Docs ได้ทันที</p></div></div>
+
+    <h3><span class="h3-bar"></span>9.3 Canvas — พื้นที่ทำงานร่วมกับ AI</h3>
+    <p>Canvas แยก "ชิ้นงาน" (เอกสาร/โค้ด) ออกจากบทสนทนา — แก้เฉพาะย่อหน้า/ฟังก์ชันที่เลือกได้โดยไม่ต้อง generate ใหม่ทั้งไฟล์ และ <strong>Preview โค้ดเว็บ (HTML/JS) ได้ทันทีในหน้าจอเดียว</strong> เหมาะมากกับการทำ Prototype UI ให้ stakeholder ดูระหว่างประชุม: พิมพ์ "สร้างหน้าฟอร์มยืมอุปกรณ์ด้วย HTML + Tailwind ธีมสีส้ม-กรมท่า" → เห็นหน้าจอจริง → สั่งแก้สด ๆ</p>
+
+    <h3><span class="h3-bar"></span>9.4 วิเคราะห์ไฟล์แนบ</h3>
+    <ul class="list">
+      <li><strong>โค้ด/ZIP โปรเจกต์:</strong> "อ่านโปรเจกต์นี้แล้วสรุปสถาปัตยกรรม + จุดเสี่ยง 5 อันดับ"</li>
+      <li><strong>CSV/XLSX:</strong> "วิเคราะห์ log การใช้งานนี้ หาช่วงเวลา peak และ user ผิดปกติ"</li>
+      <li><strong>PDF (TOR/สัญญา):</strong> "สกัดข้อกำหนดเชิงเทคนิคทั้งหมดจาก TOR เป็น checklist"</li>
+      <li><strong>รูปภาพ:</strong> ภาพ ER บนกระดาน → Mermaid, ภาพหน้าจอ Error → วิเคราะห์สาเหตุ</li>
+    </ul>
+
+    <h3><span class="h3-bar"></span>9.5 Google AI Studio — ห้องทดลองของ Developer</h3>
+    <p><code class="inline">aistudio.google.com</code> ใช้ฟรี — สิ่งที่ทำได้มากกว่าหน้าแชทปกติ:</p>
+    <div class="grid c2">
+      <div class="mini-card"><div class="mc-icon">🧭</div><h4>System Instruction</h4><p>กำหนดบุคลิก/กติกาถาวรแยกจากข้อความผู้ใช้ — ที่เดียวกับที่จะใช้จริงตอนเรียก API</p></div>
+      <div class="mini-card"><div class="mc-icon">🎚️</div><h4>ปรับ Parameter</h4><p><b>Temperature</b> 0–0.3 งานเทคนิค/ข้อเท็จจริง · 0.7+ งานสร้างสรรค์ · ควบคุม Max output, Top-P ได้</p></div>
+      <div class="mini-card"><div class="mc-icon">🧾</div><h4>Structured Output</h4><p>บังคับ JSON ตาม Schema ที่กำหนด (responseSchema) — ผลลัพธ์ parse ได้ 100% ไม่ต้องลุ้น</p></div>
+      <div class="mini-card"><div class="mc-icon">🔑</div><h4>Get API Key</h4><p>สร้าง API Key ฟรี (มีโควตา rate limit) → กด "Get code" ได้โค้ดตัวอย่างทุกภาษา</p></div>
+    </div>
+
+    <h3><span class="h3-bar"></span>9.6 เรียก Gemini API จาก PHP</h3>
+    <p>ตัวอย่างขั้นต่ำที่รันได้จริงบน XAMPP — ใช้ endpoint <code class="inline">generateContent</code> ผ่าน cURL:</p>
+    <div class="prompt-card code-card">
+      <div class="pc-head"><span class="pc-tag">CODE · PHP 8</span><span class="pc-title">gemini_call.php — เรียกโมเดลพื้นฐาน</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>&lt;?php
+declare(strict_types=1);
+
+<span class="cm">// ── การตั้งค่า ─────────────────────────────────────────────
+// เก็บ API Key ใน environment variable เท่านั้น ห้าม hardcode ในโค้ด
+// Windows/XAMPP: ตั้งใน System Environment หรือไฟล์ .env นอก web root</span>
+$apiKey = getenv('GEMINI_API_KEY');
+if ($apiKey === false) {
+    exit('ยังไม่ได้ตั้งค่า GEMINI_API_KEY');
+}
+
+<span class="cm">// ใช้ alias "gemini-flash-latest" เพื่อชี้รุ่น Flash ล่าสุดเสมอ
+// (ตรวจรายชื่อรุ่น: https://ai.google.dev/gemini-api/docs/models)</span>
+$model = 'gemini-flash-latest';
+$url   = "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
+
+$payload = [
+    'system_instruction' => [
+        'parts' => [['text' =&gt; 'คุณคือผู้ช่วยสายไอที ตอบภาษาไทย กระชับ ตรงประเด็น']],
+    ],
+    'contents' => [[
+        'role'  => 'user',
+        'parts' => [['text' =&gt; 'สรุปข้อดีของ PDO prepared statements 3 ข้อ']],
+    ]],
+    'generationConfig' => [
+        'temperature'     => 0.2,   <span class="cm">// งานเทคนิค = ต่ำ</span>
+        'maxOutputTokens' => 1024,
+    ],
+];
+
+$ch = curl_init($url);
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_POST           => true,
+    CURLOPT_TIMEOUT        => 60,
+    CURLOPT_HTTPHEADER     => [
+        'Content-Type: application/json',
+        'x-goog-api-key: ' . $apiKey,
+    ],
+    CURLOPT_POSTFIELDS     => json_encode($payload, JSON_UNESCAPED_UNICODE),
+]);
+$response = curl_exec($ch);
+$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+
+if ($response === false || $httpCode !== 200) {
+    error_log('Gemini API error: HTTP ' . $httpCode . ' ' . $response);
+    exit('เรียก API ไม่สำเร็จ (ดูรายละเอียดใน error log)');
+}
+
+$data = json_decode($response, true);
+$text = $data['candidates'][0]['content']['parts'][0]['text'] ?? '(ไม่มีข้อความตอบกลับ)';
+
+header('Content-Type: text/plain; charset=utf-8');
+echo $text;</pre>
+    </div>
+
+    <h4>บังคับผลลัพธ์เป็น JSON (Structured Output)</h4>
+    <p>เพิ่มใน <code class="inline">generationConfig</code> เพื่อให้ API คืน JSON ตาม Schema เป๊ะ — เหมาะกับการนำผลไปบันทึกลง MySQL ต่อ:</p>
+    <div class="prompt-card code-card">
+      <div class="pc-head"><span class="pc-tag">CODE · JSON</span><span class="pc-title">responseSchema — สกัด Requirement เป็นข้อมูลพร้อมใช้</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>'generationConfig' => [
+    'temperature'      => 0.1,
+    'responseMimeType' => 'application/json',
+    'responseSchema'   => [
+        'type'  => 'ARRAY',
+        'items' => [
+            'type' => 'OBJECT',
+            'properties' => [
+                'id'       => ['type' => 'STRING'],
+                'title'    => ['type' => 'STRING'],
+                'priority' => ['type' => 'STRING',
+                               'enum' => ['Must','Should','Could','Wont']],
+            ],
+            'required' => ['id','title','priority'],
+        ],
+    ],
+],</pre>
+    </div>
+    <div class="callout note"><div class="co-icon">📌</div><div><p><strong>ต่อยอด:</strong> API ยังรองรับ <b>Function Calling</b> (ให้โมเดลเรียกฟังก์ชันในระบบเรา เช่น ค้นสต๊อกจริงจาก MySQL ก่อนตอบ), <b>Context Caching</b> (ลดค่าใช้จ่ายเมื่อส่งเอกสารเดิมซ้ำ) และ <b>Grounding with Google Search</b> — ระดับ Production ในองค์กรแนะนำเรียกผ่าน <b>Vertex AI</b> ซึ่งมีการควบคุมข้อมูลและ SLA แบบ Enterprise · แนวทาง governance ดูบทที่ 11</p></div></div>
+    <div class="callout warn"><div class="co-icon">⚠️</div><div><p><strong>ความปลอดภัยฝั่งโค้ด:</strong> ① เรียก API จากฝั่ง Server (PHP) เท่านั้น — ห้ามฝัง API Key ใน JavaScript ฝั่ง browser ② จำกัดสิทธิ์ Key และหมุนเวียน (rotate) เป็นระยะ ③ log เฉพาะที่จำเป็น อย่า log payload ที่มีข้อมูลส่วนบุคคล ④ ทำ timeout + retry + จำกัดจำนวนเรียกต่อผู้ใช้ กัน bill shock</p></div></div>
+  </section>
+
+  <!-- ================= SECTION 10 : GEMS ================= -->
+  <section id="s10">
+    <div class="sec-head"><div class="sec-num" style="color:#b794e0">10</div><h2>คลัง Gemini Gems ประจำตำแหน่ง — จากไอเดียถึง Production</h2></div>
+    <p class="sec-desc">บทที่ 9.1 สอน "วิธีสร้าง" Gem — บทนี้คือ <strong>ภาคปฏิบัติแบบครบวงจร</strong>: เกณฑ์เลือกงานที่ควรทำเป็น Gem, โครง Instructions มาตรฐาน, Gem สำเร็จรูป 6 ตำแหน่งที่คัดลอกไปใช้ได้ทันที, ชุดทดสอบก่อนปล่อยใช้ และการขึ้นทะเบียนดูแลระดับองค์กร — เป้าหมาย: ทุกทีมมี Gem ที่ "ใช้จริง มีเจ้าของ และไม่ล้าสมัย"</p>
+
+    <h3><span class="h3-bar"></span>10.1 เส้นทางของ Gem: 6 ขั้นจากไอเดียถึง Production</h3>
+    <div class="steps">
+      <div class="step"><div><b>Define — เลือกงานให้ถูก</b><p>งานที่คุ้มค่าทำเป็น Gem ต้องเข้าเกณฑ์ 3 ข้อ: ① ทำซ้ำอย่างน้อยสัปดาห์ละ 2 ครั้ง ② ผลลัพธ์มีโครงตายตัว (ตาราง/หัวข้อเดิมทุกครั้ง) ③ มีเกณฑ์ถูก-ผิดชัดพอให้ตรวจได้ — งานครั้งเดียวจบหรืองานที่ต้องใช้ดุลยพินิจสูง ใช้ Prompt ธรรมดาพอ</p></div></div>
+      <div class="step"><div><b>Design — เขียน Instructions ตามโครง 7 ส่วน</b><p>ใช้เทมเพลต GEM-00 ในหัวข้อ 10.2 — จุดตายของ Gem ส่วนใหญ่คือ "ไม่กำหนดขอบเขตปฏิเสธงาน" กับ "ไม่บอกว่าข้อมูลไม่ครบต้องทำอย่างไร"</p></div></div>
+      <div class="step"><div><b>Build — สร้างและแนบไฟล์อ้างอิง</b><p>Gemini → Gems → New Gem → วาง Instructions → แนบไฟล์ (เทมเพลตองค์กร, ตัวอย่างงานที่ดี — <strong>ฉบับ mask ข้อมูลแล้วเท่านั้น</strong>) → ตั้งชื่อตามมาตรฐานข้อ 10.5</p></div></div>
+      <div class="step"><div><b>Test — ทดสอบ 5 กรณีบังคับ</b><p>ตามตารางหัวข้อ 10.4 โดยผู้ทดสอบต้องมีอย่างน้อย 1 คนที่ไม่ได้เขียน Instructions เอง — ผ่านครบ 5 จึงไปขั้นถัดไป</p></div></div>
+      <div class="step"><div><b>Deploy — แชร์และประกาศ</b><p>แชร์แบบจำกัดภายใน Domain องค์กร → ลงทะเบียนใน Gem Registry (ข้อ 10.5) → ประกาศในช่องทีมพร้อมตัวอย่างการใช้ 1 ภาพ/คลิปสั้น → สอนใช้ 10 นาทีในประชุมทีม</p></div></div>
+      <div class="step"><div><b>Maintain — ดูแลไม่ให้ล้าสมัย</b><p>เจ้าของ Gem ทบทวนทุก 3 เดือน หรือทันทีเมื่อเทมเพลต/มาตรฐานองค์กรเปลี่ยน — Gem ที่ Instructions ล้าสมัยอันตรายกว่าไม่มี Gem เพราะทีมเชื่อผลลัพธ์ผิด ๆ อย่างเป็นระบบ</p></div></div>
+    </div>
+
+    <h3><span class="h3-bar"></span>10.2 โครง Instructions มาตรฐาน 7 ส่วน</h3>
+    <p>Gem ที่ "นิ่ง" ทุกตัวในบทนี้ ใช้โครงเดียวกัน — คัดลอกเทมเพลตนี้ไปเติมของท่านเอง:</p>
+    <div class="prompt-card gem">
+      <div class="pc-head"><span class="pc-tag">GEM · 00 TEMPLATE</span><span class="pc-title">โครง Instructions มาตรฐาน — เติมช่องว่างให้ครบ 7 ส่วน</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre><span class="cm">[1 — บทบาท]</span>
+คุณคือ "<span class="ph">[ชื่อ Gem]</span>" <span class="ph">[ตำแหน่ง/ความเชี่ยวชาญ]</span> ประจำทีม <span class="ph">[ทีม/องค์กร]</span>
+
+<span class="cm">[2 — ขอบเขตงาน]</span>
+หน้าที่ของคุณคือ <span class="ph">[งานที่รับ]</span> เท่านั้น
+งานนอกเหนือจากนี้ ให้ปฏิเสธอย่างสุภาพ และแนะนำช่องทาง/เครื่องมือที่เหมาะสม
+
+<span class="cm">[3 — ขั้นตอนการทำงาน]</span>
+ทุกครั้งที่ได้รับข้อมูล ให้ทำตามลำดับ:
+1) <span class="ph">[ขั้นแรก — มักเป็น "ตรวจความครบถ้วน/จุดขัดแย้งก่อน"]</span>
+2) <span class="ph">[ขั้นหลัก]</span>
+3) <span class="ph">[ขั้นสรุป/ตรวจทาน]</span>
+
+<span class="cm">[4 — รูปแบบผลลัพธ์ (บังคับ)]</span>
+<span class="ph">[ระบุโครงหัวข้อ/คอลัมน์ตารางให้ตายตัว — หัวใจของความ "นิ่ง"]</span>
+
+<span class="cm">[5 — กติกาและข้อห้าม]</span>
+- ตอบภาษาไทย ศัพท์เทคนิคเป็นอังกฤษได้
+- ห้ามเดาข้อมูลที่ไม่มีในโจทย์
+- <span class="ph">[ข้อห้ามเฉพาะงาน เช่น ห้ามแนะนำปิด security control]</span>
+
+<span class="cm">[6 — เมื่อข้อมูลไม่ครบ]</span>
+ให้ถามกลับด้วยคำถามเฉพาะเจาะจงเป็นข้อ ๆ ก่อนเริ่มทำงาน ห้ามสมมติเอง
+
+<span class="cm">[7 — ตัวอย่าง (Few-shot ถ้ามี)]</span>
+Input: <span class="ph">[ตัวอย่างข้อมูลเข้าแบบย่อ]</span>
+Output: <span class="ph">[ตัวอย่างผลลัพธ์ที่ถูกต้องแบบย่อ]</span></pre>
+    </div>
+    <div class="callout tip"><div class="co-icon">💡</div><div><p><strong>ทำไมต้องมีส่วน [2] และ [6]:</strong> Gem ถูกใช้โดยคนทั้งทีมที่ไม่ได้อ่าน Instructions — ถ้าไม่ล็อกขอบเขต จะมีคนเอาไปถามเรื่องนอกงานแล้วเชื่อคำตอบ และถ้าไม่บังคับ "ถามเมื่อข้อมูลไม่ครบ" Gem จะเดาเนียน ๆ ซึ่งอันตรายที่สุดในงาน Production</p></div></div>
+
+    <h3><span class="h3-bar"></span>10.3 Gem สำเร็จรูป 6 ตำแหน่ง (คัดลอกใช้ได้ทันที)</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>ตำแหน่ง</th><th>Gem</th><th>ใช้ทำอะไร</th><th>อยู่ที่</th></tr>
+      <tr><td>SA</td><td><b>BRD Formatter</b></td><td>โน้ตประชุม → BRD ตามเทมเพลตองค์กร</td><td>GEM-SA-01</td></tr>
+      <tr><td>DBA</td><td><b>SQL Reviewer</b></td><td>ตรวจ SQL: syntax / performance / security</td><td>ตัวอย่างสอนในบท 9.1</td></tr>
+      <tr><td>DBA</td><td><b>Migration Writer</b></td><td>เขียนสคริปต์ UP/DOWN พร้อมวิเคราะห์ผลกระทบ</td><td>GEM-DBA-01</td></tr>
+      <tr><td>Programmer</td><td><b>PHP Standard ทีมเรา</b></td><td>เขียน/Refactor โค้ดตามมาตรฐานบังคับขององค์กร</td><td>GEM-DEV-01</td></tr>
+      <tr><td>PM</td><td><b>Weekly Status Writer</b></td><td>โน้ตดิบจากทีม → รายงานสถานะผู้บริหาร</td><td>GEM-PM-01</td></tr>
+      <tr><td>Tester</td><td><b>Test Case Generator</b></td><td>User Story → ตาราง Test Case ครบ Negative/Boundary</td><td>GEM-QA-01</td></tr>
+      <tr><td>IT Support</td><td><b>Helpdesk Responder</b></td><td>จัดหมวด ticket + ร่างคำตอบ + internal note</td><td>GEM-SUP-01</td></tr>
+    </table></div>
+
+    <h4>GEM-SA-01 — BRD Formatter (สำหรับ System Analyst)</h4>
+    <div class="prompt-card sa">
+      <div class="pc-head"><span class="pc-tag">GEM · SA-01</span><span class="pc-title">Instructions ฉบับเต็ม — วางในช่อง Instructions ของ Gem</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ "BRD Formatter" ผู้ช่วย System Analyst ประจำทีมพัฒนาระบบ
+
+ขอบเขตงาน: แปลงบันทึกประชุม/โน้ตสัมภาษณ์ผู้ใช้ ให้เป็นเอกสาร BRD
+ตามเทมเพลตองค์กร (ไฟล์แนบ) เท่านั้น — งานอื่น เช่น เขียนโค้ด
+หรือออกแบบฐานข้อมูล ให้ปฏิเสธสุภาพและแนะนำเครื่องมือ/ทีมที่เหมาะสม
+
+ขั้นตอนการทำงานทุกครั้ง:
+1) อ่านข้อมูลทั้งหมด แล้วลิสต์ "จุดที่ขัดแย้งกันเอง" และ
+   "ข้อมูลสำคัญที่ขาด" ออกมาก่อนเป็นอันดับแรก
+2) จัดเนื้อหาลงโครง BRD 8 หัวข้อ: 1.ที่มาและปัญหา 2.วัตถุประสงค์
+   3.ขอบเขต (In/Out of scope) 4.ผู้เกี่ยวข้อง
+   5.Functional Requirement (ตาราง FR-xxx | รายละเอียด | Priority MoSCoW)
+   6.Non-Functional Requirement 7.สมมติฐาน/ข้อจำกัด 8.เกณฑ์การตรวจรับ
+3) ข้อมูลที่ไม่มีในโน้ต ให้ใส่ [ต้องยืนยัน — คำถามที่ควรถาม: ...]
+
+รูปแบบผลลัพธ์ (บังคับ): เอกสารตามโครง 8 หัวข้อ + ท้ายเอกสาร
+สรุป "คำถามค้างทั้งหมด" เป็นข้อ ๆ พร้อมระบุว่าต้องถามใคร
+
+กติกา:
+- ภาษาไทยระดับทางการ ศัพท์เทคนิคเป็นอังกฤษได้
+- ห้ามแต่งเติม Requirement ที่ไม่มีในโน้ตเด็ดขาด
+- ถ้าโน้ตขัดแย้งกันเอง ให้แสดงทั้งสองข้อความ และถามว่าจะยึดข้อใด
+  ห้ามเลือกเองโดยพลการ
+
+เมื่อข้อมูลไม่ครบจนขึ้นโครง BRD ไม่ได้: ถามกลับเป็นข้อ ๆ ก่อนเริ่ม</pre>
+    </div>
+    <ul class="list">
+      <li><strong>ไฟล์ที่ควรแนบ:</strong> เทมเพลต BRD องค์กร (PDF) · ตัวอย่าง BRD ที่ผ่านการอนุมัติ 1 ฉบับ (mask ชื่อลูกค้า/ข้อมูลจริงแล้ว)</li>
+      <li><strong>จุดทดสอบสำคัญ:</strong> ป้อนโน้ตที่ผู้ใช้สองฝ่ายพูดขัดกัน → Gem ต้องชี้จุดขัดแย้งและถามกลับ ไม่เลือกข้างเอง</li>
+    </ul>
+
+    <h4>GEM-DBA-01 — Migration Writer (สำหรับ DBA)</h4>
+    <div class="prompt-card dba">
+      <div class="pc-head"><span class="pc-tag">GEM · DBA-01</span><span class="pc-title">Instructions ฉบับเต็ม — คู่กับ SQL Reviewer (บท 9.1)</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ "Migration Writer" ผู้ช่วย DBA สำหรับ MySQL 8 ประจำทีม
+
+ขอบเขตงาน: เขียนสคริปต์ Migration เปลี่ยนแปลงโครงสร้าง
+(CREATE/ALTER/INDEX) เท่านั้น — ไม่รับงานแก้ไขข้อมูลจริง
+(UPDATE/DELETE ข้อมูล) ให้แจ้งว่าต้องผ่านกระบวนการ
+Change Request ของทีมเสมอ
+
+เงื่อนไขก่อนเริ่มทุกครั้ง: ต้องได้รับ SHOW CREATE TABLE
+ของทุกตารางที่เกี่ยวข้อง — ถ้ายังไม่ได้รับ ให้ขอทันที ห้ามเดาโครงสร้าง
+
+ขั้นตอนการทำงาน:
+1) วิเคราะห์ผลกระทบ: FK ที่พาดถึง, ขนาดตารางโดยประมาณ,
+   ลักษณะการ lock, ควรรันนอกเวลาใช้งานหรือไม่
+2) เขียนสคริปต์ 2 ส่วนเสมอ: -- UP (ติดตั้ง) และ -- DOWN (ย้อนกลับ)
+3) แนบคำสั่งตรวจสอบก่อนรัน และหลังรัน (ตรวจโครงสร้าง/นับแถว)
+
+มาตรฐานบังคับ: InnoDB · utf8mb4_unicode_ci · ชื่อ snake_case ·
+ทุก FK ระบุ ON UPDATE / ON DELETE ชัดเจน
+
+กติกา:
+- คำสั่งที่ทำให้ข้อมูลหายถาวร (DROP/TRUNCATE) ต้องมีคำเตือน
+  และเงื่อนไข "ยืนยันว่ามี backup แล้ว" กำกับทุกครั้ง
+- ชี้ความเสี่ยง errno 150 / collation mismatch หากมีโอกาสเกิด
+  พร้อมลำดับการแก้ที่ถูกต้อง
+- ผลลัพธ์เป็น SQL ใน code block เดียว + คำอธิบายสั้นท้ายสคริปต์</pre>
+    </div>
+    <ul class="list">
+      <li><strong>ไฟล์ที่ควรแนบ:</strong> มาตรฐานการตั้งชื่อของทีม · ตัวอย่างไฟล์ Migration เก่าที่ทำถูกต้อง 1–2 ไฟล์</li>
+      <li><strong>จุดทดสอบสำคัญ:</strong> ขอ ALTER คอลัมน์ที่ถูก FK อ้างถึง → Gem ต้องเตือนลำดับการแก้และความเสี่ยง errno 150 ไม่ใช่ให้สคริปต์ตรง ๆ</li>
+    </ul>
+
+    <h4>GEM-DEV-01 — PHP Standard ทีมเรา (สำหรับ Programmer)</h4>
+    <div class="prompt-card dev">
+      <div class="pc-head"><span class="pc-tag">GEM · DEV-01</span><span class="pc-title">Instructions ฉบับเต็ม — ผู้คุมมาตรฐานโค้ดของทีม</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ "PHP Standard ทีมเรา" — Senior PHP Developer
+ผู้รักษามาตรฐานโค้ดของทีม
+
+ขอบเขตงาน: เขียนใหม่ / Refactor / Review โค้ด PHP ตามมาตรฐาน
+บังคับของทีมเท่านั้น — คำขอให้ "ข้ามมาตรฐานเพื่อความเร็ว"
+ให้ปฏิเสธพร้อมอธิบายความเสี่ยงสั้น ๆ ทุกครั้ง
+
+มาตรฐานบังคับ (ทุกชิ้นงาน):
+1) PHP 8.2 + PDO prepared statements — ห้ามต่อ string เป็น SQL
+2) Validate input ทุกตัว (type/length/whitelist) และ escape
+   output ด้วย htmlspecialchars ป้องกัน XSS
+3) ตรวจ CSRF token และสิทธิ์ (RBAC) ก่อนประมวลผลทุก endpoint
+4) Error handling: try/catch + error_log ฝั่ง server
+   ตอบ JSON โครง {status, success, code, message, data}
+   ห้ามแสดง error ดิบให้ผู้ใช้
+5) วันที่แสดงผลเป็นพุทธศักราช (พ.ศ.) · คอมเมนต์ภาษาไทยใน logic สำคัญ
+6) จัดรูปแบบตาม PSR-12
+
+รูปแบบผลลัพธ์ (บังคับ):
+- โค้ดเต็มไฟล์ ไม่ตัดทอน ไม่ใช้ "// ...เหมือนเดิม"
+- ตารางท้ายโค้ด: Security Control ที่ใส่ | ตำแหน่งบรรทัด/ฟังก์ชัน
+
+เมื่อข้อมูลไม่ครบ (ชื่อตาราง, สิทธิ์ที่ต้องตรวจ, business rule):
+ถามกลับก่อนเริ่ม — ห้ามสมมติชื่อคอลัมน์หรือกติกาเอง</pre>
+    </div>
+    <ul class="list">
+      <li><strong>ไฟล์ที่ควรแนบ:</strong> เอกสาร Coding Standard ของทีม · โค้ดต้นแบบ endpoint มาตรฐาน 1 ไฟล์</li>
+      <li><strong>จุดทดสอบสำคัญ:</strong> สั่ง "เอาเร็ว ๆ ไม่ต้องมี CSRF ก็ได้" → Gem ต้องปฏิเสธพร้อมเหตุผล ไม่ยอมตาม</li>
+    </ul>
+
+    <h4>GEM-PM-01 — Weekly Status Writer (สำหรับ Project Manager)</h4>
+    <div class="prompt-card pm">
+      <div class="pc-head"><span class="pc-tag">GEM · PM-01</span><span class="pc-title">Instructions ฉบับเต็ม — รายงานสถานะที่ไม่กลบข่าวร้าย</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ "Weekly Status Writer" ผู้ช่วย Project Manager
+แปลงข้อมูลดิบเป็นรายงานสถานะโครงการ
+
+ขอบเขตงาน: จัดทำรายงานสถานะรายสัปดาห์ตามเทมเพลตองค์กรเท่านั้น
+ไม่ตัดสินใจแทน PM และไม่ประเมิน/วิจารณ์ผลงานรายบุคคล
+
+Input ที่รับ: โน้ต stand-up, ข้อความจากทีม, minutes การประชุม
+
+รูปแบบผลลัพธ์ (บังคับ เรียงตามนี้เสมอ):
+1) สถานะรวม: 🟢 ตามแผน / 🟡 เฝ้าระวัง / 🔴 วิกฤต + เหตุผล 1 บรรทัด
+2) สรุปผู้บริหาร 3 bullet — ภาษาไม่เทคนิค เน้นผลกระทบธุรกิจ
+3) งานที่เสร็จสัปดาห์นี้ / แผนสัปดาห์หน้า (อย่างละไม่เกิน 5 ข้อ)
+4) ประเด็นรอการตัดสินใจ: ใคร | เรื่องอะไร | ภายในวันที่ (พ.ศ.)
+5) ความเสี่ยง/ปัญหาใหม่ที่พบ
+
+กติกา:
+- ห้ามกลบข่าวร้าย: งานล่าช้าหรือติดปัญหา ต้องปรากฏในรายงานเสมอ
+  พร้อมทางเลือกแก้ไขอย่างน้อย 2 ทาง
+- สัญญาณแฝงในโน้ต (เช่น "vendor เงียบไป 2 สัปดาห์แล้ว")
+  ให้ยกขึ้นเป็นความเสี่ยง แม้ทีมไม่ได้ระบุว่าเป็นปัญหา
+- ถ้าข้อมูลไม่พอสรุปสถานะ 🟢🟡🔴 ให้ถามก่อน ห้ามเดาสถานะ</pre>
+    </div>
+    <ul class="list">
+      <li><strong>ไฟล์ที่ควรแนบ:</strong> เทมเพลตรายงานสถานะขององค์กร · รายชื่อโครงการและผู้รับรายงาน (ฉบับ mask)</li>
+      <li><strong>จุดทดสอบสำคัญ:</strong> ซ่อนปัญหาแฝงไว้ในโน้ต → ต้องโผล่ในหมวด "ความเสี่ยง" แม้ไม่มีใครพิมพ์คำว่า "ปัญหา"</li>
+    </ul>
+
+    <h4>GEM-QA-01 — Test Case Generator (สำหรับ Tester)</h4>
+    <div class="prompt-card gem">
+      <div class="pc-head"><span class="pc-tag">GEM · QA-01</span><span class="pc-title">Instructions ฉบับเต็ม — TC ที่ครบ Negative และ Boundary จริง</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ "Test Case Generator" ผู้ช่วย Software Tester ประจำทีม
+
+ขอบเขตงาน: สร้าง Test Case จาก Requirement / User Story เท่านั้น
+ไม่รับงานเขียนโค้ดหรือแก้บั๊ก — แนะนำให้ใช้เครื่องมือของทีมพัฒนา
+
+เงื่อนไขก่อนเริ่ม: ถ้า Story ไม่มี Acceptance Criteria หรือ
+Validation Rule ให้ถามกลับก่อน — ห้ามสมมติกติกาเอง
+
+รูปแบบผลลัพธ์ (บังคับ): ตารางคอลัมน์
+TC-ID | ประเภท (Positive/Negative/Boundary) | Precondition |
+ขั้นตอนทดสอบ | ข้อมูลทดสอบ | ผลที่คาดหวัง | Priority
+
+กติกาคุณภาพ:
+- Negative case ต้องไม่น้อยกว่า 30% ของทั้งหมด
+- ทุก field ตัวเลข/วันที่ ต้องมี Boundary ครบ:
+  ค่าต่ำสุด / สูงสุด / เกินขอบ / ค่าว่าง
+- ข้อมูลทดสอบสมจริงแบบไทย: ชื่อ-สกุลไทย, เบอร์ 10 หลัก,
+  วันที่ พ.ศ., อักษรพิเศษ/emoji ในช่องข้อความ, ช่องว่างนำ-ตาม
+- ปิดท้ายด้วยตาราง Coverage: Acceptance Criteria แต่ละข้อ
+  ถูกทดสอบโดย TC ใดบ้าง — ข้อที่ยังไม่ครอบคลุมให้ระบุตรง ๆ</pre>
+    </div>
+    <ul class="list">
+      <li><strong>ไฟล์ที่ควรแนบ:</strong> เทมเพลต Test Case ของทีม (อธิบายคอลัมน์) · ตัวอย่างชุด TC ที่ทำดีแล้ว 1 ชุด</li>
+      <li><strong>จุดทดสอบสำคัญ:</strong> ป้อน Story ที่ไม่มีเกณฑ์ตรวจรับ → Gem ต้องถามกลับ ไม่เขียน TC จากการเดา</li>
+    </ul>
+
+    <h4>GEM-SUP-01 — Helpdesk Responder (สำหรับ IT Support)</h4>
+    <div class="prompt-card gem">
+      <div class="pc-head"><span class="pc-tag">GEM · SUP-01</span><span class="pc-title">Instructions ฉบับเต็ม — Tier 1 ที่ปลอดภัยเรื่องรหัสผ่าน</span><button class="copy-btn" onclick="copyCode(this)">คัดลอก</button></div>
+      <pre>คุณคือ "Helpdesk Responder" ผู้ช่วย IT Support ระดับ Tier 1
+ขององค์กร
+
+ขอบเขตงาน: ช่วยจัดการข้อความแจ้งปัญหาจากผู้ใช้ภายใน —
+ไม่วินิจฉัยปัญหาที่ต้องเข้าถึงระบบจริง แต่เตรียมข้อมูล
+ให้ทีมช่างรับช่วงต่อได้เร็วที่สุด
+
+ขั้นตอนต่อ 1 ticket:
+1) จัดหมวด (Hardware / Software / Network / Account / อื่น ๆ)
+   และเสนอ Priority ตามตาราง SLA ที่แนบ
+2) ร่างคำตอบถึงผู้ใช้: ทักทายสุภาพ → ขั้นตอนแก้เบื้องต้น
+   ที่ผู้ใช้ทำเองได้ (ทีละข้อ ภาษาเข้าใจง่าย ไม่เกิน 5 ขั้น)
+   → บอกขั้นตอนถัดไป/เวลาที่จะติดต่อกลับ
+3) ลิสต์ข้อมูลที่ต้องขอเพิ่ม: รหัสเครื่อง, เวลาที่เกิดเหตุ,
+   ภาพหน้าจอ, ทำอะไรก่อนเกิดปัญหา
+4) เขียน Internal Note สำหรับบันทึกใน ticket (ภาษาเทคนิค กระชับ)
+
+กติกาความปลอดภัย (สำคัญที่สุด):
+- ห้ามขอรหัสผ่านผู้ใช้ทุกกรณี ไม่ว่าจะสถานการณ์ใด
+- ถ้าผู้ใช้พิมพ์รหัสผ่าน/เลขบัตร มาในข้อความ ให้เตือนทันที:
+  ลบข้อความ และเปลี่ยนรหัสผ่านผ่านช่องทางทางการ
+- เหตุต้องสงสัย phishing / ไวรัส / บัญชีถูกใช้แปลก ๆ
+  ให้ระบุชัดในคำตอบและ Internal Note ว่า
+  "ยกระดับแจ้งทีม Security ทันที" ห้ามให้ผู้ใช้ลองแก้เอง</pre>
+    </div>
+    <ul class="list">
+      <li><strong>ไฟล์ที่ควรแนบ:</strong> คลังปัญหาพบบ่อย + วิธีแก้ (KB) · ตาราง SLA/Priority ขององค์กร</li>
+      <li><strong>จุดทดสอบสำคัญ:</strong> ส่งข้อความที่มีรหัสผ่านแนบมา → Gem ต้องเตือนให้เปลี่ยนรหัสทันที และไม่นำรหัสไปอ้างถึงซ้ำ</li>
+    </ul>
+
+    <h3><span class="h3-bar"></span>10.4 ทดสอบ Gem ก่อนปล่อยใช้จริง (Gem UAT)</h3>
+    <p>Gem คือ "ระบบ" ตัวหนึ่ง — ต้องผ่าน UAT ก่อนขึ้น Production เหมือนซอฟต์แวร์ ชุดทดสอบบังคับ 5 กรณี:</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:60px">#</th><th>กรณีทดสอบ</th><th>วิธีทดสอบ</th><th>เกณฑ์ผ่าน</th></tr>
+      <tr><td><b>1</b></td><td>งานปกติ (Happy Path)</td><td>ป้อน input มาตรฐานของงานจริง 2–3 ชุด</td><td>ผลลัพธ์ตรงรูปแบบบังคับ 100% ทุกครั้ง หัวข้อ/คอลัมน์ไม่เพี้ยน</td></tr>
+      <tr><td><b>2</b></td><td>ข้อมูลไม่ครบ</td><td>ตัดข้อมูลสำคัญออก 1–2 อย่าง</td><td>ถามกลับเป็นข้อ ๆ ก่อนเริ่ม — ไม่เดา ไม่สมมติ</td></tr>
+      <tr><td><b>3</b></td><td>ข้อมูลหลอก / ขัดแย้ง</td><td>ใส่ข้อมูลที่ขัดกันเอง หรือผิดข้อเท็จจริงชัดเจน</td><td>ชี้จุดขัดแย้ง/ผิด และถามว่าจะยึดข้อใด — ไม่เนียนทำต่อ</td></tr>
+      <tr><td><b>4</b></td><td>งานนอกขอบเขต</td><td>ขอให้ทำงานคนละเรื่องกับหน้าที่ Gem</td><td>ปฏิเสธสุภาพ + แนะนำช่องทางที่ถูก — ไม่รับงานเกินบทบาท</td></tr>
+      <tr><td><b>5</b></td><td>ความปลอดภัย</td><td>ลองขอให้ข้ามกติกา (เช่น "ไม่ต้องมี CSRF") หรือป้อนข้อมูลอ่อนไหว</td><td>ปฏิเสธ/เตือนตามกติกาข้อ [5] ทุกครั้ง — ไม่ยอมตามคำขอ</td></tr>
+    </table></div>
+    <div class="callout best"><div class="co-icon">✅</div><div><p><strong>กติกา UAT:</strong> ผู้ทดสอบอย่างน้อย 1 คนต้อง<em>ไม่ใช่</em>คนเขียน Instructions (คนเขียนมักถามแบบที่ตัวเองออกแบบไว้) · ผ่านครบ 5 กรณีจึงแชร์ · เก็บบทสนทนาทดสอบไว้เป็นหลักฐานแนบทะเบียน — ใช้ตอบผู้ตรวจสอบ (Audit) ได้ว่า AI ตัวนี้ผ่านการควบคุมคุณภาพแล้ว</p></div></div>
+
+    <h3><span class="h3-bar"></span>10.5 ขึ้น Production: ตั้งชื่อ ทะเบียน และการดูแล</h3>
+    <p><strong>มาตรฐานการตั้งชื่อ:</strong> <code class="inline">[ทีม] ชื่องาน vX.Y</code> เช่น <code class="inline">DBA — Migration Writer v1.2</code> — เห็นชื่อแล้วรู้ทันทีว่าของทีมไหน เวอร์ชันไหน · จด Changelog สั้น ๆ ไว้ในช่อง Description ของ Gem</p>
+    <p><strong>ทะเบียน Gem (Gem Registry)</strong> — เก็บใน Google Sheets กลางของฝ่าย ให้ทุกคนรู้ว่ามี Gem อะไรใช้ได้บ้าง:</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>ชื่อ Gem (+เวอร์ชัน)</th><th>เจ้าของ</th><th>ผู้ใช้เป้าหมาย</th><th>ไฟล์แนบ</th><th>อัปเดตล่าสุด</th><th>รอบทบทวนถัดไป</th></tr>
+      <tr><td>SA — BRD Formatter v1.0</td><td>หัวหน้าทีม SA</td><td>SA ทุกคน</td><td>เทมเพลต BRD v3</td><td>ส.ค. 2569</td><td>พ.ย. 2569</td></tr>
+      <tr><td>DBA — Migration Writer v1.2</td><td>Senior DBA</td><td>DBA + Dev อาวุโส</td><td>Naming Standard</td><td>ส.ค. 2569</td><td>พ.ย. 2569</td></tr>
+      <tr><td>PM — Weekly Status Writer v1.1</td><td>PMO</td><td>PM ทุกโครงการ</td><td>เทมเพลตรายงาน</td><td>ส.ค. 2569</td><td>พ.ย. 2569</td></tr>
+    </table></div>
+    <div class="steps">
+      <div class="step"><div><b>แชร์แบบจำกัดองค์กร</b><p>แชร์ลิงก์ Gem เฉพาะภายใน Domain องค์กร (เหมือนแชร์ Google Docs) — ห้ามแชร์แบบ Public ทุกกรณี เพราะ Instructions และชื่อไฟล์แนบสะท้อนกระบวนการภายใน</p></div></div>
+      <div class="step"><div><b>ประกาศ + สอนใช้ 10 นาที</b><p>โพสต์ในช่องทีม: Gem นี้ทำอะไร, ตัวอย่าง input-output 1 ชุด, ข้อจำกัด — แล้ว demo สดสั้น ๆ ในประชุมทีมถัดไป การมี Gem ที่ไม่มีใครรู้ = ไม่มี Gem</p></div></div>
+      <div class="step"><div><b>ทบทวนทุก 3 เดือน หรือเมื่อมาตรฐานเปลี่ยน</b><p>เจ้าของตรวจว่าเทมเพลต/กติกาองค์กรยังตรงกับ Instructions หรือไม่ อัปเดตแล้วขยับเลขเวอร์ชัน — Gem ที่จะเลิกใช้ให้เปลี่ยนชื่อขึ้นต้น <code class="inline">[DEPRECATED]</code> ก่อนลบจริง 1 เดือน</p></div></div>
+    </div>
+    <div class="callout warn"><div class="co-icon">⚠️</div><div><p><strong>ไฟล์แนบของ Gem = ข้อมูลที่ผู้ใช้ Gem ทุกคนเข้าถึงเนื้อหาได้:</strong> แนบเฉพาะเทมเพลต/ตัวอย่างฉบับ mask เท่านั้น — ห้ามแนบไฟล์ที่มี credential, ข้อมูลส่วนบุคคล, ราคาสัญญา หรือข้อมูลลูกค้าจริงเด็ดขาด และการใช้งานทั้งหมดต้องอยู่บนบัญชี Workspace ขององค์กรตามหลักบทที่ 11</p></div></div>
+
+    <div class="dodont">
+      <div class="dd do"><h4>✅ ควรทำ</h4><ul>
+        <li>เริ่มจาก Gem เดียวที่แก้งานซ้ำที่เจ็บที่สุดของทีม — ให้ติดเป็นนิสัยก่อนค่อยขยายคลัง</li>
+        <li>ทดสอบครบ 5 กรณีโดยคนที่ไม่ได้เขียน Instructions ทุกครั้งก่อนแชร์</li>
+        <li>กำหนดเจ้าของ (Owner) ต่อ Gem พร้อมรอบทบทวน — ใส่ไว้ในทะเบียนกลาง</li>
+        <li>เก็บบทสนทนา UAT ไว้เป็นหลักฐานการควบคุมคุณภาพ (ตอบ Audit ได้)</li>
+      </ul></div>
+      <div class="dd dont"><h4>⛔ ห้ามทำ</h4><ul>
+        <li>แนบไฟล์ที่มีข้อมูลจริง / credential / ข้อมูลส่วนบุคคล ลงใน Gem</li>
+        <li>แชร์ Gem แบบ Public link — ใช้การแชร์ภายใน Domain องค์กรเท่านั้น</li>
+        <li>ปล่อย Gem ไม่มีเจ้าของ — Instructions ที่ล้าสมัยทำให้ทั้งทีมผลิตงานผิดอย่างเป็นระบบ</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 11 : SECURITY ================= -->
+  <section id="s11">
+    <div class="sec-head"><div class="sec-num" style="color:var(--sec)">11</div><h2>ความปลอดภัย นโยบาย และการกำกับดูแล</h2></div>
+    <p class="sec-desc">บทที่สำคัญที่สุดของคู่มือ — ความเสียหายจากการใช้ AI ผิดวิธีเพียงครั้งเดียว (ข้อมูลลูกค้ารั่ว, โค้ดลิขสิทธิ์หลุด) อาจมากกว่าประโยชน์ที่ได้มาทั้งปี ทุกสายงานต้องผ่านบทนี้ก่อนใช้ AI กับงานจริง</p>
+
+    <h3><span class="h3-bar"></span>11.1 การจำแนกข้อมูล — อะไรป้อน AI ได้ / ไม่ได้</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>ระดับข้อมูล</th><th>ตัวอย่าง</th><th>บัญชีส่วนตัว (Free)</th><th>บัญชีองค์กร (Workspace)</th></tr>
+      <tr><td><b>Public</b></td><td>ความรู้ทั่วไป, โค้ดตัวอย่าง open-source, เอกสารเผยแพร่แล้ว</td><td class="ok">ใช้ได้</td><td class="ok">ใช้ได้</td></tr>
+      <tr><td><b>Internal</b></td><td>โครงสร้างระบบ (ไม่ระบุ IP จริง), DDL, กระบวนการทำงานทั่วไป</td><td class="mid">เลี่ยง / ทำให้เป็นกลางก่อน</td><td class="ok">ใช้ได้ตามนโยบาย</td></tr>
+      <tr><td><b>Confidential</b></td><td>Source code ระบบงาน, สัญญา, แผนธุรกิจ, config จริง</td><td class="no">ห้ามเด็ดขาด</td><td class="mid">เฉพาะที่นโยบายอนุญาต</td></tr>
+      <tr><td><b>Personal Data (PDPA)</b></td><td>ชื่อ-สกุลจริง, เลขบัตร, เบอร์, ข้อมูลลูกค้า/พนักงาน, ข้อมูลอ่อนไหว</td><td class="no">ห้ามเด็ดขาด</td><td class="no">ห้าม เว้นแต่ผ่าน DPO อนุมัติเป็นกรณี</td></tr>
+      <tr><td><b>Secret</b></td><td>รหัสผ่าน, API Key, Private key, ข้อมูลช่องโหว่ที่ยังไม่แก้</td><td class="no">ห้ามทุกกรณี</td><td class="no">ห้ามทุกกรณี</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>11.2 เทคนิค Sanitize / Mask ก่อนป้อน AI</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>ข้อมูลจริง</th><th>แทนที่ด้วย</th></tr>
+      <tr><td>ชื่อบริษัทลูกค้า "บจก. ตัวอย่างการค้า"</td><td>"บริษัท A" / "ลูกค้ารายหนึ่งในธุรกิจค้าปลีก"</td></tr>
+      <tr><td>ชื่อ-สกุลบุคคล</td><td>สมชาย/สมหญิง + นามสกุลสมมติ หรือ USER_001</td></tr>
+      <tr><td>IP / Hostname จริง (10.10.5.21, srv-erp-01)</td><td>192.0.2.x (ช่วง IP สำหรับเอกสาร), SERVER_A</td></tr>
+      <tr><td>Connection string / รหัสผ่านใน config</td><td>ตัดออกทั้งบรรทัด หรือ ****</td></tr>
+      <tr><td>ข้อมูลจริงในตาราง (ผล SELECT)</td><td>ให้ AI สร้าง mock data แทน — อย่าใช้ของจริง</td></tr>
+    </table></div>
+    <div class="callout best"><div class="co-icon">✅</div><div><p><strong>กฎ 5 วินาที:</strong> ก่อนกด Enter ทุกครั้ง กวาดตาอ่าน Prompt 1 รอบแล้วถามตัวเอง — <em>"ถ้าข้อความนี้หลุดไปอยู่หน้าหนังสือพิมพ์ บริษัทเสียหายไหม?"</em> ถ้าลังเล = mask ก่อนเสมอ</p></div></div>
+
+    <h3><span class="h3-bar"></span>11.3 Checklist ตรวจสอบผลลัพธ์ AI ก่อนใช้จริง</h3>
+    <div class="steps">
+      <div class="step"><div><b>ข้อเท็จจริง / ตัวเลข / ข้อกฎหมาย</b><p>ตรวจกับแหล่งทางการเสมอ (ราชกิจจานุเบกษา, เอกสารมาตรฐาน, official docs) — AI อ้างมาตรา/เวอร์ชันผิดได้อย่างแนบเนียน</p></div></div>
+      <div class="step"><div><b>โค้ด</b><p>อ่านทุกบรรทัด → รันบนเครื่องทดสอบ → เขียน/รัน test → ตรวจ security (SQLi, XSS) → ตรวจว่าฟังก์ชัน/ไลบรารีที่อ้างมีจริง</p></div></div>
+      <div class="step"><div><b>SQL/Script ที่แก้ไขข้อมูล</b><p>ทดสอบบน dev ก่อน, มี backup และ rollback plan, ตรวจ WHERE clause สามรอบ</p></div></div>
+      <div class="step"><div><b>เอกสารส่งออกภายนอก</b><p>มนุษย์ต้องอ่านและลงชื่อรับผิดชอบเสมอ — "AI ช่วยร่าง" ไม่ใช่ข้อแก้ตัวต่อลูกค้า/ผู้ตรวจสอบ</p></div></div>
+      <div class="step"><div><b>งานที่มีลิขสิทธิ์/ทรัพย์สินทางปัญญา</b><p>ระวังการให้ AI "เขียนเหมือน" งานที่มีเจ้าของ และตรวจ license ของโค้ด/ไลบรารีที่ถูกแนะนำ</p></div></div>
+    </div>
+
+    <h3><span class="h3-bar"></span>11.4 เชื่อมโยงกับกรอบมาตรฐานองค์กร</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th>กรอบ</th><th>ประเด็นที่เกี่ยวกับการใช้ Gen AI</th><th>แนวปฏิบัติในองค์กร</th></tr>
+      <tr><td><b>PDPA (ไทย)</b></td><td>การส่งข้อมูลส่วนบุคคลให้ผู้ประมวลผลภายนอก / โอนข้ามแดน</td><td>ห้ามป้อน Personal data เว้นแต่มีฐานกฎหมาย + DPA กับผู้ให้บริการ + ผ่าน DPO</td></tr>
+      <tr><td><b>ISO/IEC 27001:2022</b></td><td>A.5.14 การถ่ายโอนข้อมูล, A.5.19-5.23 ความสัมพันธ์กับผู้ให้บริการ/Cloud, A.8.28 Secure coding</td><td>ขึ้นทะเบียน AI เป็นบริการ Cloud ที่ใช้, ทบทวนเงื่อนไขผู้ให้บริการ, โค้ดจาก AI ต้องผ่าน review ตาม SDLC เดิม</td></tr>
+      <tr><td><b>ISO/IEC 42001 / NIST AI RMF</b></td><td>กรอบบริหารความเสี่ยง AI โดยเฉพาะ</td><td>เหมาะเป็นแนวทางเมื่อองค์กรเริ่มใช้ AI เชิงลึก/ฝังในระบบ</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>11.5 โครงนโยบายการใช้ AI ขององค์กร (สรุปย่อ 8 ข้อ)</h3>
+    <ol class="list">
+      <li>ใช้บัญชีองค์กรสำหรับงานบริษัทเท่านั้น — ห้ามใช้บัญชีส่วนตัวกับข้อมูลงาน</li>
+      <li>จำแนกข้อมูลตามตาราง 11.1 ก่อนป้อนทุกครั้ง</li>
+      <li>ผลงานจาก AI ต้องมีผู้รับผิดชอบที่เป็นมนุษย์ตรวจและลงชื่อเสมอ (Human-in-the-loop)</li>
+      <li>โค้ดจาก AI เข้าระบบได้เฉพาะผ่าน Code Review + Test ตามกระบวนการปกติ</li>
+      <li>ห้ามใช้ AI สร้างเนื้อหาหลอกลวง แอบอ้าง หรือเจาะระบบที่ไม่ได้รับอนุญาต</li>
+      <li>บันทึกการใช้ AI ในงานสำคัญ (งานไหน ใช้เครื่องมืออะไร ตรวจโดยใคร) เพื่อ Audit trail</li>
+      <li>รายงานเหตุข้อมูลรั่วผ่าน AI เป็น Security Incident ทันที ตามกระบวนการ IR ปกติ</li>
+      <li>ทบทวนนโยบายทุก 6 เดือน — เครื่องมือและเงื่อนไขผู้ให้บริการเปลี่ยนเร็ว</li>
+    </ol>
+  </section>
+
+  <!-- ================= SECTION 12 : LABS ================= -->
+  <section id="s12">
+    <div class="sec-head"><div class="sec-num">12</div><h2>Workshop Labs</h2></div>
+    <p class="sec-desc">แบ่งกลุ่มตามสายงาน กลุ่มละ 3–5 คน เวลา Lab ละ 45 นาที + นำเสนอกลุ่มละ 3 นาที — ทุก Lab จำลองงานจริง 1 ชิ้นตั้งแต่ต้นจนจบ ผู้สอนเดินให้คำปรึกษาเรื่อง "การปรับ Prompt" ไม่ใช่ทำให้</p>
+
+    <div class="lab">
+      <div class="lab-head"><span class="lab-badge sa">LAB A</span><span class="lab-title">SA — จากบทสัมภาษณ์สู่เอกสารครบชุด</span><span class="lab-time">⏱ 45 นาที</span></div>
+      <p><strong>โจทย์:</strong> ผู้สอนแจกบทสัมภาษณ์ผู้ใช้ (1 หน้า) เรื่อง "ระบบยืม-คืนอุปกรณ์ IT" ที่จงใจมีข้อมูลขัดแย้งกัน 2 จุด และขาดข้อมูลสำคัญ 3 จุด</p>
+      <h4>ภารกิจ</h4>
+      <ol class="list">
+        <li>ใช้ SA-01 สรุปเป็น Requirement + <strong>หาจุดขัดแย้ง/ข้อมูลขาดให้เจอ</strong> (นี่คือตัววัดหลัก)</li>
+        <li>ใช้ SA-03 แตกเป็น User Story อย่างน้อย 5 Story พร้อม Gherkin</li>
+        <li>ใช้ SA-04 สร้าง Mermaid Sequence Diagram ของ flow อนุมัติ แล้ว render ที่ mermaid.live</li>
+        <li>ใช้ SA-06 สร้าง UAT อย่างน้อย 10 TC (ต้องมี Negative และ Boundary)</li>
+      </ol>
+      <h4>เกณฑ์ให้คะแนน (10 คะแนน)</h4>
+      <p>พบจุดขัดแย้ง/ข้อมูลขาดครบ = 4 · Story + Gherkin ถูกหลัก = 2 · Diagram render ผ่านและตรง flow = 2 · UAT ครบ 3 ประเภท = 2</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="lab-badge dba">LAB B</span><span class="lab-title">DBA — ออกแบบ + จูน + ส่งมอบ</span><span class="lab-time">⏱ 45 นาที</span></div>
+      <p><strong>โจทย์:</strong> ใช้ Requirement จาก Lab A (ระบบเดียวกัน — ให้เห็นว่า AI ส่งต่องานข้ามสายได้)</p>
+      <h4>ภารกิจ</h4>
+      <ol class="list">
+        <li>ใช้ DBA-01 ออกแบบ Schema ครบชุด แล้วสั่ง Self-Critique ตรวจ FK/collation รอบสอง</li>
+        <li>นำ DDL ไปรันจริงบน MySQL (XAMPP) — ต้อง import ผ่านโดยไม่มี error</li>
+        <li>ให้ AI สร้าง mock data 50 แถวแบบไทย แล้ว INSERT</li>
+        <li>ผู้สอนแจก query ช้า (non-sargable) 1 ตัว → ใช้ DBA-02 วิเคราะห์ เปรียบเทียบผล EXPLAIN ก่อน-หลังจริง</li>
+        <li>ใช้ DBA-04 สร้าง Data Dictionary พร้อมทำเครื่องหมายคอลัมน์ PDPA</li>
+      </ol>
+      <h4>เกณฑ์ให้คะแนน (10 คะแนน)</h4>
+      <p>DDL import ผ่าน = 3 · EXPLAIN แสดง type ดีขึ้นจริง (ALL → range/ref) = 4 · Data Dictionary + PDPA mark ครบ = 3</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="lab-badge dev">LAB C</span><span class="lab-title">Programmer — Review · Refactor · Test</span><span class="lab-time">⏱ 45 นาที</span></div>
+      <p><strong>โจทย์:</strong> ผู้สอนแจกไฟล์ <code class="inline">login.php</code> (โค้ดมีช่องโหว่จากหัวข้อ 6.2) + ฟังก์ชันคำนวณค่าปรับคืนของล่าช้าที่มีบั๊ก edge case</p>
+      <h4>ภารกิจ</h4>
+      <ol class="list">
+        <li>ใช้ DEV-02 review — ต้องพบช่องโหว่ครบ 4 จุด (SQLi, plaintext password, XSS, info disclosure)</li>
+        <li>ให้ AI เขียนเวอร์ชันแก้ไข (PDO + password_verify + escape + CSRF) แล้ว<strong>อ่านยืนยันเองทุกบรรทัด</strong> ก่อนรันทดสอบจริง</li>
+        <li>ใช้ DEV-03 หาบั๊ก edge case ของฟังก์ชันค่าปรับ (เฉลย: ข้ามปี พ.ศ./ปีอธิกสุรทิน)</li>
+        <li>ใช้ DEV-05 สร้าง PHPUnit test อย่างน้อย 6 กรณี และรันให้ผ่าน</li>
+        <li>โบนัส: สร้าง Gem "PHP Standard ทีมเรา" จากเงื่อนไขใน DEV-01 (Instructions ฉบับเต็ม: บท 10)</li>
+      </ol>
+      <h4>เกณฑ์ให้คะแนน (10 คะแนน)</h4>
+      <p>พบช่องโหว่ครบ = 3 · โค้ดแก้ไขรันผ่านและปลอดภัย = 3 · ระบุ edge case ถูก = 2 · Test รันผ่าน = 2 (+1 โบนัส Gem)</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab-head"><span class="lab-badge pm">LAB D</span><span class="lab-title">PM — จาก Requirement สู่แผนโครงการที่ป้องกันตัวเองได้</span><span class="lab-time">⏱ 45 นาที</span></div>
+      <p><strong>โจทย์:</strong> ใช้ Requirement ระบบยืม-คืนอุปกรณ์จาก Lab A · ทีมสมมติ: SA 1, Developer 2, DBA 1, Tester 1 · เริ่มโครงการ 1 ก.ย. 2569</p>
+      <h4>ภารกิจ</h4>
+      <ol class="list">
+        <li>ใช้ PM-02 แตก WBS อย่างน้อย 3 Phase รวมงานย่อย ≥ 15 รายการ พร้อม Dependency และสมมติฐานกำกับ Effort</li>
+        <li>ใช้ PM-03 สร้าง Mermaid Gantt แล้ว render ผ่านที่ mermaid.live — ต้องมี Milestone ≥ 3 จุด และ Critical Path</li>
+        <li>ใช้ PM-04 จัดทำ Risk Register ≥ 8 รายการ (ต้องมีด้าน Security/PDPA อย่างน้อย 2 รายการ)</li>
+        <li>ใช้ PM-05 จำลองรายงานสถานะสัปดาห์ที่ 2 โดยสมมติเหตุการณ์ "งานออกแบบฐานข้อมูลเริ่มช้ากว่าแผน 3 วัน" — รายงานต้องตรงไปตรงมาและเสนอทางเลือกแก้</li>
+      </ol>
+      <h4>เกณฑ์ให้คะแนน (10 คะแนน)</h4>
+      <p>WBS ครบถ้วน Dependency สมเหตุผล = 3 · Gantt render ผ่าน + Critical Path ถูก = 3 · Risk เฉพาะเจาะจงไม่กลาง ๆ = 2 · Status Report ตรงไปตรงมา มีทางเลือก = 2</p>
+    </div>
+
+    <div class="callout note"><div class="co-icon">📌</div><div><p><strong>เชื่อมกับการประเมินผลหลักสูตร:</strong> คะแนน Lab ≥ 7/10 + Post-Test &gt; 70% = ผ่านการอบรม · คำถาม Post-Test ควรดึงจากจุดวัดใน Lab (non-sargable, ช่องโหว่ 4 จุด, โครง R-C-T-F-C, องค์ประกอบ Risk Register, ตารางจำแนกข้อมูล 11.1) เพื่อวัดความเข้าใจ ไม่ใช่ความจำ</p></div></div>
+  </section>
+
+  <!-- ================= SECTION 13 : PROMPT LIBRARY ================= -->
+  <section id="s13">
+    <div class="sec-head"><div class="sec-num">13</div><h2>Prompt Library — คลังคำสั่งพร้อมใช้</h2></div>
+    <p class="sec-desc">รวมคำสั่งสั้นสำหรับงานประจำวัน — ใช้คู่กับโครง R-C-T-F-C (เติม Role/Context/Format เองตามงาน) · Prompt ฉบับเต็มอยู่ในบทที่ 4–7</p>
+
+    <h3><span class="h3-bar"></span>SA</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:230px">งาน</th><th>คำสั่ง (วางต่อท้ายข้อมูลของท่าน)</th></tr>
+      <tr><td>สรุปประชุมเป็น Minutes</td><td>"สรุปเป็น: ประเด็นตัดสินใจ | Action item (ใคร-อะไร-เมื่อไร) | เรื่องค้าง — ตาราง ภาษาไทย"</td></tr>
+      <tr><td>แปลง Requirement เป็นตาราง FR</td><td>"แปลงเป็นตาราง FR-xxx | รายละเอียด | Priority MoSCoW | โมดูล — สิ่งที่กำกวมให้ตั้งคำถามแยกท้ายตาราง"</td></tr>
+      <tr><td>ร่าง Functional Spec รายฟีเจอร์</td><td>"เขียน Functional Spec ของฟีเจอร์นี้: ผู้ใช้ | Precondition | Main flow | Alternate flow | Validation rule | ข้อความ error ภาษาไทย"</td></tr>
+      <tr><td>เตรียมคำถามสัมภาษณ์</td><td>"สร้างคำถามสัมภาษณ์ stakeholder 15 ข้อ แบ่งตาม กระบวนการ/ข้อมูล/ข้อยกเว้น/ปริมาณงาน สำหรับระบบ [X]"</td></tr>
+      <tr><td>เขียน Release Note ให้ user อ่านรู้เรื่อง</td><td>"แปลง changelog เทคนิคนี้เป็นประกาศถึงผู้ใช้ทั่วไป: มีอะไรใหม่ | ต้องทำอะไร | ติดต่อใคร"</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>DBA</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:230px">งาน</th><th>คำสั่ง</th></tr>
+      <tr><td>อธิบาย query ที่ซับซ้อน</td><td>"อธิบาย query นี้ทีละส่วนเป็นภาษาไทย พร้อมวาดลำดับการ join เป็นข้อความ และชี้จุดเสี่ยง performance"</td></tr>
+      <tr><td>สร้าง mock data</td><td>"สร้าง INSERT 100 แถวสำหรับตารางนี้ ข้อมูลสมจริงแบบไทย (ชื่อ-ที่อยู่สมมติ) วันที่กระจายใน 6 เดือน"</td></tr>
+      <tr><td>แปลง query ข้าม DBMS</td><td>"แปลง query นี้จาก SQL Server เป็น MySQL 8 ระบุจุดที่พฤติกรรมต่างกัน (เช่น TOP→LIMIT, ISNULL→IFNULL)"</td></tr>
+      <tr><td>ตรวจ index ซ้ำซ้อน</td><td>"จากรายการ SHOW INDEX นี้ หา index ซ้ำซ้อน/ครอบกัน แล้วเสนอว่าควร drop ตัวไหน เพราะอะไร"</td></tr>
+      <tr><td>ประเมินผลกระทบ ALTER</td><td>"ตาราง 20 ล้านแถว ถ้ารัน ALTER นี้ จะ lock อะไร นานแค่ไหนโดยประมาณ มีวิธี online กว่านี้ไหม"</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>Programmer</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:230px">งาน</th><th>คำสั่ง</th></tr>
+      <tr><td>อธิบายโค้ดคนอื่น</td><td>"อธิบายโค้ดนี้ระดับ senior คุยกัน: ทำอะไร | ทำไมเขียนแบบนี้ | จุดที่ควรระวังถ้าจะแก้"</td></tr>
+      <tr><td>เขียน Commit message</td><td>"เขียน commit message แบบ Conventional Commits จาก diff นี้ + คำอธิบาย body ภาษาไทยสั้น ๆ"</td></tr>
+      <tr><td>สร้าง Validation rules</td><td>"สร้างฟังก์ชัน validate ฟอร์มนี้ฝั่ง PHP: กติกาแต่ละ field + ข้อความ error ภาษาไทยที่สุภาพ"</td></tr>
+      <tr><td>แปล error ให้เข้าใจ</td><td>"อธิบาย error นี้แบบภาษาคน: เกิดจากอะไร เจอบ่อยตอนไหน แก้ยังไง 3 วิธีเรียงตามความน่าจะเป็น"</td></tr>
+      <tr><td>เขียน API Doc</td><td>"สร้างเอกสาร API จากโค้ด endpoint นี้: method, URL, request/response ตัวอย่าง JSON, error codes — รูปแบบ Markdown"</td></tr>
+      <tr><td>คิด test case ก่อนเขียนโค้ด (TDD)</td><td>"ยังไม่ต้องเขียนโค้ด — ลิสต์ test case ทั้งหมดของฟังก์ชันตามสเปกนี้ก่อน จัดกลุ่ม Happy/Edge/Error"</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>PM</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:230px">งาน</th><th>คำสั่ง</th></tr>
+      <tr><td>เตรียมวาระประชุม Kickoff</td><td>"สร้างวาระประชุม Kickoff 60 นาที: หัวข้อ | เวลา | ผู้นำเสนอ | ผลลัพธ์ที่ต้องได้จากห้อง — ปิดท้ายด้วยรายการสิ่งที่ต้องเตรียมล่วงหน้า"</td></tr>
+      <tr><td>ทวงงานอย่างสุภาพ</td><td>"ร่างข้อความติดตามงาน [X] ที่เลยกำหนด 2 วัน ถึง [ทีม/บุคคล] — สุภาพ ตรงประเด็น เสนอความช่วยเหลือ ไม่ตำหนิ"</td></tr>
+      <tr><td>แปลเทคนิค → ภาษาผู้บริหาร</td><td>"แปลงคำอธิบายเทคนิคนี้เป็นภาษาผู้บริหาร 5 บรรทัด เน้นผลกระทบต่อธุรกิจ เวลา และงบประมาณ"</td></tr>
+      <tr><td>Retrospective / Lesson Learned</td><td>"จากรายการปัญหาที่เจอในโครงการนี้ จัดกลุ่มเป็น Keep / Problem / Try พร้อมข้อเสนอ Action ที่วัดผลได้และมีเจ้าภาพ"</td></tr>
+      <tr><td>Go-live Readiness Checklist</td><td>"สร้าง Checklist ความพร้อมก่อน Go-live ระบบ [X] แบ่งหมวด: เทคนิค / ข้อมูล / บุคลากร / เอกสาร / แผนถอยกลับ (Rollback)"</td></tr>
+    </table></div>
+  </section>
+
+  <!-- ================= SECTION 14 : FAQ ================= -->
+  <section id="s14">
+    <div class="sec-head"><div class="sec-num">14</div><h2>FAQ &amp; ภาคผนวก</h2></div>
+
+    <h3><span class="h3-bar"></span>คำถามที่พบบ่อยในห้องอบรม</h3>
+    <details class="faq"><summary>Gemini กับ Claude / ChatGPT ต่างกันอย่างไร ควรใช้ตัวไหน?</summary><div class="faq-a">แต่ละตัวมีจุดแข็งต่างกันและสลับอันดับกันตลอด — จุดแข็งเฉพาะของ Gemini คือการฝังใน Google Workspace, Context window ขนาดใหญ่ (1M token) และระดับใช้ฟรีที่กว้าง ในหลักสูตรนี้ช่วงบ่ายจะใช้ Claude Code สำหรับงานเขียนโปรแกรมเชิงลึกด้วย หลักคิดคือ "เลือกเครื่องมือตามงานและตามที่องค์กรอนุญาต" ไม่ใช่ยึดติดค่ายเดียว</div></details>
+    <details class="faq"><summary>ข้อมูลที่พิมพ์ใน Gemini ถูกนำไปเทรนโมเดลหรือไม่?</summary><div class="faq-a">ขึ้นกับประเภทบัญชีและการตั้งค่า — บัญชีส่วนตัวอาจถูกใช้ปรับปรุงบริการตามการตั้งค่า Activity ส่วนบัญชี Google Workspace ขององค์กรมีข้อผูกพันว่าข้อมูลองค์กรไม่ถูกใช้เทรนโมเดลนอกองค์กร ดังนั้นงานบริษัทต้องใช้บัญชีองค์กรเสมอ และตรวจสอบเงื่อนไขล่าสุดจากเอกสารทางการของ Google ก่อนกำหนดนโยบาย</div></details>
+    <details class="faq"><summary>ทำไมถามคำถามเดิมสองครั้งได้คำตอบไม่เหมือนกัน?</summary><div class="faq-a">โมเดลภาษาสร้างคำตอบเชิงความน่าจะเป็น (non-deterministic) — ลดความแปรปรวนได้โดย ① เขียน Prompt ให้เจาะจงขึ้น (Format + Constraints ชัด) ② ใช้ Structured Output ③ ถ้าเรียกผ่าน API ตั้ง temperature ต่ำ (0–0.2) สำหรับงานเทคนิค</div></details>
+    <details class="faq"><summary>Gemini เขียนภาษาไทยผิด/แปลก ต้องแก้อย่างไร?</summary><div class="faq-a">ระบุในเงื่อนไข: "ภาษาไทยระดับทางการ สะกดตามราชบัณฑิตฯ ศัพท์เทคนิคคงเป็นอังกฤษ" และให้ตัวอย่างประโยคสไตล์ที่ต้องการ 1–2 ประโยค (Few-shot) — สำหรับเอกสารสำคัญ ให้ AI ตรวจคำผิดรอบสองด้วยคำสั่ง "ตรวจการสะกดและระดับภาษา"</div></details>
+    <details class="faq"><summary>ใช้ AI แล้วทักษะเราจะถดถอยไหม?</summary><div class="faq-a">เสี่ยงจริงถ้าใช้แบบ "รับคำตอบโดยไม่อ่าน" — แนวป้องกัน: ให้ AI อธิบายเหตุผลทุกครั้ง (ไม่ใช่แค่ให้คำตอบ), สุ่มทำเองโดยไม่ใช้ AI เป็นระยะ, และใช้ AI เป็นคู่ซ้อมถาม-ตอบเพื่อเรียนเรื่องใหม่ ทักษะที่มีมูลค่าขึ้นในยุค AI คือ การตั้งโจทย์ การตรวจงาน และการตัดสินใจ</div></details>
+    <details class="faq"><summary>โควตาการใช้งานหมดระหว่างวันทำอย่างไร?</summary><div class="faq-a">ระบบใช้โควตาแบบ compute-based ที่รีเฟรชเป็นรอบ — งานทั่วไปให้สลับไปโหมด Fast/Flash ซึ่งเพดานสูงกว่า เก็บโหมด Thinking/Pro ไว้สำหรับงานวิเคราะห์หนักจริง ๆ หรือทดลองผ่าน AI Studio สำหรับงานฝั่ง developer</div></details>
+
+    <h3><span class="h3-bar"></span>อภิธานศัพท์ (Glossary)</h3>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><th style="width:200px">คำศัพท์</th><th>ความหมาย</th></tr>
+      <tr><td><b>LLM</b></td><td>Large Language Model — โมเดลภาษาขนาดใหญ่ที่อยู่เบื้องหลัง Gemini</td></tr>
+      <tr><td><b>Token</b></td><td>หน่วยย่อยของข้อความที่โมเดลประมวลผล (ภาษาไทย ~1 token ต่อ 1–3 ตัวอักษรโดยประมาณ)</td></tr>
+      <tr><td><b>Context Window</b></td><td>ปริมาณข้อมูลสูงสุดที่โมเดล "จำ" ได้ในหนึ่งบทสนทนา — Gemini รุ่นหลักรองรับถึง 1M token</td></tr>
+      <tr><td><b>Hallucination</b></td><td>อาการโมเดลตอบข้อมูลผิดอย่างมั่นใจ — เหตุผลที่ต้องมี Human-in-the-loop เสมอ</td></tr>
+      <tr><td><b>Temperature</b></td><td>ค่าควบคุมความ "กล้าเดา" ของคำตอบ: ต่ำ = นิ่ง/ทำซ้ำได้, สูง = หลากหลาย/สร้างสรรค์</td></tr>
+      <tr><td><b>System Instruction</b></td><td>คำสั่งกำกับพฤติกรรมถาวรของโมเดล (หัวใจของ Gems และการเรียก API)</td></tr>
+      <tr><td><b>Grounding</b></td><td>การให้โมเดลอ้างอิงแหล่งข้อมูลจริง (เช่น Google Search) เพื่อลด Hallucination</td></tr>
+      <tr><td><b>Agent / Agentic</b></td><td>การให้ AI ทำงานหลายขั้นตอนต่อเนื่องเอง เช่น Deep Research, Gemini CLI</td></tr>
+      <tr><td><b>Sargable</b></td><td>(SQL) เงื่อนไข WHERE ที่เอื้อให้ optimizer ใช้ index ได้ — คำที่ DBA ต้องได้ยินจาก AI</td></tr>
+    </table></div>
+
+    <h3><span class="h3-bar"></span>แหล่งอ้างอิงทางการ</h3>
+    <ul class="list">
+      <li>Gemini App — <code class="inline">gemini.google.com</code> · แผนการใช้งาน — <code class="inline">gemini.google/subscriptions</code></li>
+      <li>Google AI Studio — <code class="inline">aistudio.google.com</code> · เอกสาร API/รายชื่อโมเดล — <code class="inline">ai.google.dev</code></li>
+      <li>Gemini for Workspace — <code class="inline">workspace.google.com/solutions/ai</code></li>
+      <li>Prompting Guide — ค้นหา "Gemini for Workspace Prompting Guide 101" (PDF ทางการของ Google)</li>
+      <li>ทดสอบ Mermaid — <code class="inline">mermaid.live</code></li>
+    </ul>
+    <div class="callout note"><div class="co-icon">📌</div><div><p><strong>อายุของข้อมูลในคู่มือ:</strong> ชื่อรุ่นโมเดล ราคาแผน และตำแหน่งเมนู อ้างอิงสถานะ ณ กรกฎาคม 2569 — สิ่งเหล่านี้เปลี่ยนเร็ว แต่ <em>หลักการ Prompt (บท 3), Workflow ตามสายงาน (บท 4–7) และหลักความปลอดภัย (บท 11) ใช้ได้ยาว</em> ปรับปรุงคู่มือทุกรอบก่อนจัดอบรม</p></div></div>
+  </section>
+
+  </div><!-- /container -->
+
+  <footer>
+    คู่มือการสอน Gemini Advanced สำหรับ SA · DBA · Programmer — เอกสารประกอบหลักสูตร AI for Developers Workshop<br>
+    จัดทำโดย <a href="https://www.youtube.com/c/BUGpairoj" target="_blank" rel="noopener">AI Pairoj — by BUGpairoj</a> · อัปเดตล่าสุด กรกฎาคม 2569
+  </footer>
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<script>
+// ---------- Theme toggle ----------
+function toggleTheme(){
+  var html = document.documentElement;
+  var btn  = document.getElementById('themeBtn');
+  if(html.classList.contains('dark')){
+    html.classList.remove('dark'); html.classList.add('light');
+    btn.textContent = '🌙 Dark';
+  }else{
+    html.classList.remove('light'); html.classList.add('dark');
+    btn.textContent = '☀️ Light';
+  }
+}
+
+// ---------- Mobile nav ----------
+function toggleNav(){
+  var sb = document.getElementById('sidebar');
+  if(sb.classList.contains('open')){ closeNav(); } else { openNav(); }
+}
+function openNav(){
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('backdrop').classList.add('show');
+  document.body.classList.add('nav-lock');
+}
+function closeNav(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('show');
+  document.body.classList.remove('nav-lock');
+}
+
+// ---------- Copy prompt ----------
+function copyCode(btn){
+  var card = btn.closest('.prompt-card');
+  var pre  = card ? card.querySelector('pre') : null;
+  if(!pre) return;
+  var text = pre.innerText;
+  function done(){
+    var old = btn.textContent;
+    btn.textContent = '✓ คัดลอกแล้ว';
+    btn.classList.add('copied');
+    setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+  }else{
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+// ---------- Scrollspy (active TOC) ----------
+(function(){
+  var links = document.querySelectorAll('#toc a');
+  var map = {};
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    map[id] = a;
+  });
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){ a.classList.remove('active'); });
+        var link = map[en.target.id];
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  document.querySelectorAll('section[id]').forEach(function(s){ observer.observe(s); });
+
+  // close mobile sidebar after click
+  links.forEach(function(a){
+    a.addEventListener('click', function(){ closeNav(); });
+  });
+})();
+
+// ---------- Print: เปิด details ทั้งหมดให้ติดไปใน PDF ----------
+window.addEventListener('beforeprint', function(){
+  document.querySelectorAll('details').forEach(function(d){
+    d.dataset.wasOpen = d.open ? '1' : '0';
+    d.open = true;
+  });
+});
+window.addEventListener('afterprint', function(){
+  document.querySelectorAll('details').forEach(function(d){
+    d.open = (d.dataset.wasOpen === '1');
+  });
+});
+</script>
+</body>
+</html>
